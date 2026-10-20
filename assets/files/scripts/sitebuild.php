@@ -9,7 +9,7 @@
  *   - interviews/index.html   all Interviews, newest first, as a grid
  *   - index.html              the latest Interviews, between markers
  *   - sitemap.html            every page and Interview
- *   - assets/rss.xml          every Interview, full content
+ *   - assets/rss.xml          the latest 25 Interviews, full text
  *
  * Usage:
  *   php assets/files/scripts/sitebuild.php
@@ -274,7 +274,9 @@ function interview_content(string $file, string $site_url): array {
     return [$description, trim($html)];
 }
 
-function bake_feed(string $site_dir, string $site_url, array $interviews): void {
+function bake_feed(string $site_dir, string $site_url, array $interviews, int $latest = 25): void {
+    $interviews = array_slice($interviews, 0, $latest);
+
     $dom = new DOMDocument('1.0', 'UTF-8');
 
     $rss = $dom->createElement('rss');
@@ -290,6 +292,8 @@ function bake_feed(string $site_dir, string $site_url, array $interviews): void 
     $channel->appendChild($dom->createElement('link', $site_url));
     $channel->appendChild($dom->createElement('description', 'A weekly series where interesting people talk about themselves and their blogs.'));
     $channel->appendChild($dom->createElement('language', 'en-US'));
+    $channel->appendChild($dom->createElement('managingEditor', 'hello@peopleandblogs.com (Zachary Kai)'));
+    $channel->appendChild($dom->createElement('webMaster', 'hello@peopleandblogs.com (Zachary Kai)'));
     // The newest Interview's date, not the build time, so a rebuild with no
     // new content leaves the feed unchanged.
     $channel->appendChild($dom->createElement('lastBuildDate', date(DATE_RSS, strtotime(newest_date($interviews)))));
@@ -307,6 +311,11 @@ function bake_feed(string $site_dir, string $site_url, array $interviews): void 
             continue;
         }
         [$description, $content] = interview_content($file, $site_url);
+        if ($content === '') {
+            // The feed is always full text, never a summary alone.
+            log_msg('ERROR: no e-content in ' . $i['path'] . ', feed not written');
+            exit(1);
+        }
         $url = rtrim($site_url, '/') . $i['path'];
 
         $item = $dom->createElement('item');
@@ -338,7 +347,7 @@ function bake_feed(string $site_dir, string $site_url, array $interviews): void 
 
     $dom->formatOutput = true;
     file_put_contents($site_dir . 'assets/rss.xml', $dom->saveXML());
-    log_msg('WROTE assets/rss.xml (' . count($interviews) . ' Interviews)');
+    log_msg('WROTE assets/rss.xml (latest ' . count($interviews) . ' Interviews)');
 }
 
 // ---------------------------------------------------------------------------
