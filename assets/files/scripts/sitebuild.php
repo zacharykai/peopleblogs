@@ -19,9 +19,7 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 function log_msg(string $msg): void {
     echo '[' . date('Y-m-d H:i:s') . '] ' . $msg . PHP_EOL;
@@ -41,7 +39,7 @@ function replace_between_markers(string $file, string $name, string $replacement
     $pattern = '/' . preg_quote($start, '/') . '.*?' . preg_quote($end, '/') . '/s';
 
     if (!file_exists($file)) {
-        log_msg('SKIP ' . basename($file) . ' — file not found');
+        log_msg('SKIP ' . basename($file) . ': file not found');
         return false;
     }
 
@@ -57,9 +55,7 @@ function replace_between_markers(string $file, string $name, string $replacement
     return true;
 }
 
-// ---------------------------------------------------------------------------
 // Sitemap Entries
-// ---------------------------------------------------------------------------
 
 function load_entries(string $site_dir, string $site_url): array {
     $xml = simplexml_load_file($site_dir . 'sitemap.xml');
@@ -103,9 +99,7 @@ function newest_date(array $interviews): string {
     return $dates ? max($dates) : date('Y-m-d');
 }
 
-// ---------------------------------------------------------------------------
 // Pages
-// ---------------------------------------------------------------------------
 
 function render_page(string $site_dir, array $vars, string $current_nav = ''): string {
     $page = file_get_contents($site_dir . 'assets/files/scripts/templates/page.html');
@@ -233,9 +227,7 @@ HTML;
     log_msg('WROTE sitemap.html (' . count($entries['pages']) . " pages, $count Interviews)");
 }
 
-// ---------------------------------------------------------------------------
 // Feed
-// ---------------------------------------------------------------------------
 
 function interview_content(string $file, string $site_url): array {
     $dom = new DOMDocument();
@@ -350,9 +342,7 @@ function bake_feed(string $site_dir, string $site_url, array $interviews, int $l
     log_msg('WROTE assets/rss.xml (latest ' . count($interviews) . ' Interviews)');
 }
 
-// ---------------------------------------------------------------------------
 // Run
-// ---------------------------------------------------------------------------
 
 // This script lives at <site>/assets/files/scripts/sitebuild.php, so the site
 // root is three directories up.

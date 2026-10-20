@@ -40,9 +40,7 @@ const NOT_DEPLOYED_PREFIXES = ['.git/', '.claude/', 'assets/files/scripts/'];
 
 $siteDir = dirname(__DIR__, 3);
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 function say(string $msg = ''): void {
     echo $msg . PHP_EOL;
@@ -77,9 +75,7 @@ function not_deployed(string $rel): bool {
     return false;
 }
 
-// ---------------------------------------------------------------------------
 // Arguments
-// ---------------------------------------------------------------------------
 
 $opts = ['dry-run' => false, 'no-deploy' => false, 'since' => null];
 $extras = [];
@@ -95,9 +91,7 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Preconditions
-// ---------------------------------------------------------------------------
 
 git('symbolic-ref --quiet --short HEAD', $out);
 if (($out[0] ?? '') !== BRANCH) {
@@ -126,9 +120,7 @@ if ($base === $head && !$extras) {
     exit(0);
 }
 
-// ---------------------------------------------------------------------------
 // What changed since the base
-// ---------------------------------------------------------------------------
 
 $diff = shell_exec('git -C ' . escapeshellarg($siteDir) . ' diff --name-status -z -M '
     . escapeshellarg($base) . ' ' . escapeshellarg($head));
@@ -173,9 +165,7 @@ if ($deployFiles) {
 git('config --get-all remote.origin.pushurl', $pushUrls);
 $pushUrls = $pushUrls ?: ['origin'];
 
-// ---------------------------------------------------------------------------
 // Report the plan
-// ---------------------------------------------------------------------------
 
 $baseShort = substr($base, 0, 7);
 say('Shipping ' . substr($head, 0, 7) . ' (changes since '
@@ -215,9 +205,7 @@ if ($opts['dry-run']) {
     exit(0);
 }
 
-// ---------------------------------------------------------------------------
 // Push to every remote
-// ---------------------------------------------------------------------------
 
 $pushFailed = [];
 say();
@@ -232,9 +220,7 @@ foreach ($pushUrls as $url) {
 }
 git('fetch --quiet origin');
 
-// ---------------------------------------------------------------------------
 // Deploy, then record what's live
-// ---------------------------------------------------------------------------
 
 $retry = 'php assets/files/scripts/ship.php'
     . ($opts['since'] !== null ? ' --since=' . substr($base, 0, 12) : '')

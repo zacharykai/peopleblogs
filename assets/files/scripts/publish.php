@@ -64,9 +64,7 @@ if (preg_match('#zoneinfo/(.+)$#', (string) @readlink('/etc/localtime'), $m)) {
 $siteDir = dirname(__DIR__, 3);
 $errors = [];
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 function say(string $msg = ''): void {
     echo $msg . PHP_EOL;
@@ -120,9 +118,7 @@ function title_case(string $html): string {
     return implode('', $parts);
 }
 
-// ---------------------------------------------------------------------------
 // Arguments
-// ---------------------------------------------------------------------------
 
 $opts = ['dry-run' => false, 'no-preview' => false, 'no-deploy' => false, 'message' => null];
 $draftArg = null;
@@ -142,9 +138,7 @@ if ($draftArg === null) {
     fail('No Draft given. Usage: publish path/to/draft.md [--dry-run] [--no-preview] [--no-deploy] [-m "message"]');
 }
 
-// ---------------------------------------------------------------------------
 // Only the Drafts folder: refuse before reading anything
-// ---------------------------------------------------------------------------
 
 $draftPath = realpath($draftArg);
 if ($draftPath === false || !is_file($draftPath)) {
@@ -171,9 +165,7 @@ if ($vaultRoot === null || dirname($draftPath) !== $vaultRoot . '/' . DRAFTS_FOL
     fail('Interview Drafts must sit directly in the vault\'s ' . DRAFTS_FOLDER . '/ folder. Publish reads nothing from anywhere else.');
 }
 
-// ---------------------------------------------------------------------------
 // Frontmatter
-// ---------------------------------------------------------------------------
 
 /** Splits a Draft into [frontmatter lines, body]. */
 function split_draft(string $text): array {
@@ -279,9 +271,7 @@ if ($slug === 'index') {
     $errors[] = "Note Slug can't be 'index': that's the Interviews page.";
 }
 
-// ---------------------------------------------------------------------------
 // Sitemap
-// ---------------------------------------------------------------------------
 
 $sitemapPath = $siteDir . '/sitemap.xml';
 $sitemap = file_get_contents($sitemapPath);
@@ -316,9 +306,7 @@ function sitemap_entry(string $title, string $url, string $published, string $la
         . "    </url>\n";
 }
 
-// ---------------------------------------------------------------------------
 // New Interview or update?
-// ---------------------------------------------------------------------------
 
 $interviewPath = $siteDir . "/interviews/$slug.html";
 $isUpdate = false;
@@ -351,9 +339,7 @@ if ($slug !== '' && is_file($interviewPath)) {
 }
 $updated = $isUpdate ? $today : $published;
 
-// ---------------------------------------------------------------------------
 // Markdown -> HTML
-// ---------------------------------------------------------------------------
 
 $images = []; // destination (site-relative) => source path
 
@@ -641,9 +627,7 @@ if ($images) {
 }
 say("  Commit:    $message");
 
-// ---------------------------------------------------------------------------
 // Dry run stops here
-// ---------------------------------------------------------------------------
 
 if ($opts['dry-run']) {
     $preview = sys_get_temp_dir() . "/publish-preview-$slug.html";
@@ -656,9 +640,7 @@ if ($opts['dry-run']) {
     exit(0);
 }
 
-// ---------------------------------------------------------------------------
 // Git preflight
-// ---------------------------------------------------------------------------
 
 git('rev-parse --abbrev-ref HEAD', $out);
 if (trim($out[0] ?? '') !== BRANCH) {
@@ -666,9 +648,7 @@ if (trim($out[0] ?? '') !== BRANCH) {
 }
 git('status --porcelain', $dirtyBefore);
 
-// ---------------------------------------------------------------------------
 // Snapshot, so a "no" (or a failed build) puts every file back
-// ---------------------------------------------------------------------------
 
 function snapshot(string $root): array {
     $files = [];
@@ -703,9 +683,7 @@ function rollback(): void {
     say('Rolled back: the site is exactly as it was.');
 }
 
-// ---------------------------------------------------------------------------
 // Write the Interview, its images and its Sitemap Entry, then build
-// ---------------------------------------------------------------------------
 
 foreach ($images as $dest => $source) {
     $abs = "$siteDir/$dest";
@@ -751,9 +729,7 @@ foreach ($changed as $rel) {
     say('  ' . (array_key_exists($rel, $before) || isset($copiedImages[$rel]) ? 'M ' : 'A ') . $rel);
 }
 
-// ---------------------------------------------------------------------------
 // Preview, then confirm
-// ---------------------------------------------------------------------------
 
 $server = null;
 if (!$opts['no-preview']) {
@@ -815,9 +791,7 @@ if (!$go) {
     exit(1);
 }
 
-// ---------------------------------------------------------------------------
 // Commit only what this publish wrote
-// ---------------------------------------------------------------------------
 
 $tracked = array_values(array_filter($changed, fn($rel) => git('check-ignore -q ' . escapeshellarg($rel)) !== 0));
 git('add -- ' . implode(' ', array_map('escapeshellarg', $tracked)));
@@ -828,9 +802,7 @@ if (git('commit -m ' . escapeshellarg($message), $out) !== 0) {
 say();
 say("Committed: $message");
 
-// ---------------------------------------------------------------------------
 // Record the publish in the Draft
-// ---------------------------------------------------------------------------
 
 $fmLines = set_frontmatter($fmLines, 'Note Status', 'Published');
 if (!isset($fm['Note Type'])) {
@@ -845,9 +817,7 @@ $fmLines = set_frontmatter($fmLines, 'Note URL', $interviewUrl, false);
 file_put_contents($draftPath, "---\n" . implode("\n", $fmLines) . "\n---\n" . $originalBody);
 say('Draft updated with Note Status, Note Published' . ($isUpdate ? ', Note Updated' : '') . ' and Note URL.');
 
-// ---------------------------------------------------------------------------
 // Ship: push to every Remote, then deploy
-// ---------------------------------------------------------------------------
 
 // Ship finds the tracked files from git; any gitignored ones it can't see,
 // so name them.
