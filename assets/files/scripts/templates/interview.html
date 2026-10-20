@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+    <!-- Head -->
+    <head>
+        <!-- Meta Tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- File Links -->
+        <link rel="stylesheet" href="/assets/style.css">
+        <link rel="alternate" type="application/rss+xml" title="People And Blogs" href="/assets/rss.xml">
+        <link rel="canonical" href="https://peopleandblogs.com/interviews/{{SLUG}}">
+        <!-- Page Info -->
+        <title>{{NAME}} | People And Blogs</title>
+        <meta name="date" content="{{PUBLISHED}}">
+        <meta name="last-modified" content="{{UPDATED}}">
+        <meta name="description" content="{{DESCRIPTION}}">
+    </head>
+
+    <!-- Body -->
+    <body>
+
+        <!-- Skip Link -->
+        <a href="#top" class="skip-link">Skip To Content</a>
+
+        <!-- Site Header -->
+        <header class="site-header">
+            <div class="wrap">
+                <p class="site-title"><a href="/">People And Blogs</a></p>
+                <p class="tagline">[Tagline placeholder]</p>
+                <nav>
+                    <a href="/interviews">Interviews</a>
+                    <a href="/about">About</a>
+                    <a href="/participate">Participate</a>
+                    <a href="/faqs">FAQs</a>
+                    <a href="/supporters">Supporters</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="wrap h-entry">
+            <!-- Page Header -->
+            <header>
+                <!-- Breadcrumbs -->
+                <p class="crumbs"><a href="/">Home</a> / <a href="/interviews">Interviews</a> / {{NAME}}</p>
+                <!-- Page Title -->
+                <h1 class="p-name">{{NAME}}</h1>
+                <!-- Byline -->
+                <p class="meta">
+                    By <a class="p-author h-card" href="{{AUTHOR_URL}}" rel="noopener">{{AUTHOR}}</a> ·
+                    Published <time class="dt-published" datetime="{{PUBLISHED}}">{{PUBLISHED_HUMAN}}</time> ·
+                    Updated <time class="dt-updated" datetime="{{UPDATED}}">{{UPDATED_HUMAN}}</time>
+                </p>
+            </header>
+
+            <!-- Page Body -->
+            <section class="e-content">
+
+                <!-- Introduction -->
+                <p id="top" class="intro p-summary">{{INTRO}}</p>
+
+{{CONTENT}}
+
+            </section>
+        </main>
+
+        <!-- Site Footer -->
+        <footer class="site-footer">
+            <div class="wrap">
+                <p>[Footer placeholder]</p>
+                <p>
+                    <a href="/assets/rss.xml">RSS</a> |
+                    <a href="/sitemap">Sitemap</a>
+                </p>
+            </div>
+        </footer>
+
+    </body>
+</html>
