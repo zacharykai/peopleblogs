@@ -1,0 +1,368 @@
+#!/usr/bin/env php
+<?php
+/**
+ * sitebuild.php
+ * Site Build for peopleandblogs.com.
+ *
+ * Reads every Sitemap Entry in sitemap.xml (the source of truth) and
+ * regenerates the derived pages and feed:
+ *   - interviews/index.html   all Interviews, newest first, as a grid
+ *   - index.html              the latest Interviews, between markers
+ *   - sitemap.html            every page and Interview
+ *   - assets/rss.xml          every Interview, full content
+ *
+ * Usage:
+ *   php assets/files/scripts/sitebuild.php
+ */
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+function log_msg(string $msg): void {
+    echo '[' . date('Y-m-d H:i:s') . '] ' . $msg . PHP_EOL;
+}
+
+function esc(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+function display_date(string $date): string {
+    return date('j M Y', strtotime($date));
+}
+
+function replace_between_markers(string $file, string $name, string $replacement): bool {
+    $start   = "<!-- $name-START -->";
+    $end     = "<!-- $name-END -->";
+    $pattern = '/' . preg_quote($start, '/') . '.*?' . preg_quote($end, '/') . '/s';
+
+    if (!file_exists($file)) {
+        log_msg('SKIP ' . basename($file) . ' — file not found');
+        return false;
+    }
+
+    $content    = file_get_contents($file);
+    $newContent = preg_replace($pattern, $start . "\n" . $replacement . $end, $content);
+
+    if ($newContent === null || !preg_match($pattern, $content)) {
+        log_msg('ERROR: ' . $name . ' markers not found in ' . basename($file));
+        return false;
+    }
+
+    file_put_contents($file, $newContent);
+    return true;
+}
+
+// ---------------------------------------------------------------------------
+// Sitemap Entries
+// ---------------------------------------------------------------------------
+
+function load_entries(string $site_dir, string $site_url): array {
+    $xml = simplexml_load_file($site_dir . 'sitemap.xml');
+    if ($xml === false) {
+        log_msg('ERROR: could not read sitemap.xml');
+        exit(1);
+    }
+
+    $entries = ['interviews' => [], 'pages' => []];
+
+    foreach ($xml->url as $url) {
+        $pb   = $url->children('pb', true);
+        $loc  = (string) $url->loc;
+        $path = '/' . ltrim(substr($loc, strlen($site_url)), '/');
+
+        $entry = [
+            'title'     => (string) $pb->title,
+            'path'      => $path,
+            'published' => (string) $pb->published,
+            'updated'   => (string) $url->lastmod,
+            'blurb'     => (string) $pb->content,
+            'site'      => (string) $pb->site,
+            'author'    => (string) $pb->author,
+        ];
+
+        if (strpos($path, '/interviews/') === 0) {
+            $entries['interviews'][] = $entry;
+        } else {
+            $entries['pages'][] = $entry;
+        }
+    }
+
+    usort($entries['interviews'], fn($a, $b) => strcmp($b['published'], $a['published']));
+    usort($entries['pages'], fn($a, $b) => strcmp($a['title'], $b['title']));
+
+    return $entries;
+}
+
+function newest_date(array $interviews): string {
+    $dates = array_merge(array_column($interviews, 'published'), array_column($interviews, 'updated'));
+    return $dates ? max($dates) : date('Y-m-d');
+}
+
+// ---------------------------------------------------------------------------
+// Pages
+// ---------------------------------------------------------------------------
+
+function render_page(string $site_dir, array $vars, string $current_nav = ''): string {
+    $page = file_get_contents($site_dir . 'assets/files/scripts/templates/page.html');
+    foreach ($vars as $key => $value) {
+        $page = str_replace('{{' . $key . '}}', $value, $page);
+    }
+    if ($current_nav !== '') {
+        $page = str_replace('<a href="' . $current_nav . '">', '<a href="' . $current_nav . '" aria-current="page">', $page);
+    }
+    return $page;
+}
+
+function interview_cards(array $interviews, string $indent): string {
+    $cards = '';
+    foreach ($interviews as $i) {
+        $cards .= $indent . '<a href="' . esc($i['path']) . '" class="card">'
+                . '<span class="card-name">' . esc($i['title']) . '</span>'
+                . '<span class="card-site">' . esc($i['site']) . '</span>'
+                . '<time class="card-date" datetime="' . esc($i['published']) . '">' . display_date($i['published']) . '</time>'
+                . "</a>\n";
+    }
+    return $cards;
+}
+
+function bake_interviews_index(string $site_dir, array $interviews): void {
+    $count   = count($interviews);
+    $updated = newest_date($interviews);
+    $cards   = interview_cards($interviews, '                    ');
+
+    $content = <<<HTML
+            <!-- Page Header -->
+            <header>
+                <!-- Breadcrumbs -->
+                <p class="crumbs"><a href="/">Home</a> / Interviews</p>
+                <!-- Page Title -->
+                <h1 id="top" class="p-name">Interviews</h1>
+            </header>
+
+            <!-- Page Body -->
+            <section class="e-content">
+
+                <p>All $count interviews are listed below, newest first. Pick a name and wander in.</p>
+
+                <!-- Interview List -->
+                <div class="cards">
+$cards                </div>
+
+            </section>
+HTML;
+
+    $page = render_page($site_dir, [
+        'SLUG'        => 'interviews',
+        'TITLE'       => 'Interviews',
+        'PUBLISHED'   => '2026-10-21',
+        'UPDATED'     => $updated,
+        'DESCRIPTION' => "All $count People And Blogs interviews, newest first.",
+        'CONTENT'     => $content,
+    ], '/interviews');
+
+    file_put_contents($site_dir . 'interviews/index.html', $page);
+    log_msg("WROTE interviews/index.html ($count Interviews)");
+}
+
+function bake_homepage(string $site_dir, array $interviews, int $latest = 6): void {
+    $cards = interview_cards(array_slice($interviews, 0, $latest), '                    ');
+    $block = "                <div class=\"cards\">\n$cards                </div>\n                ";
+    if (replace_between_markers($site_dir . 'index.html', 'LATEST-INTERVIEWS', $block)) {
+        log_msg("WROTE index.html (latest $latest Interviews)");
+    }
+}
+
+function bake_sitemap(string $site_dir, array $entries): void {
+    $interviews = $entries['interviews'];
+    $count      = count($interviews);
+
+    $pages = '';
+    foreach ($entries['pages'] as $p) {
+        $pages .= '                    <li><a href="' . esc($p['path']) . '">' . esc($p['title']) . '</a>'
+                . ($p['blurb'] !== '' ? ': ' . esc($p['blurb']) : '') . "</li>\n";
+    }
+    $pages_section = $pages === '' ? '' : <<<HTML
+
+                <h2 id="pages">Pages</h2>
+                <ul>
+$pages                </ul>
+
+HTML;
+
+    $items = '';
+    foreach ($interviews as $i) {
+        $items .= '                    <li><a href="' . esc($i['path']) . '">' . esc($i['title']) . '</a>'
+                . ' (<time datetime="' . esc($i['published']) . '">' . display_date($i['published']) . '</time>): '
+                . esc($i['blurb']) . "</li>\n";
+    }
+
+    $content = <<<HTML
+            <!-- Page Header -->
+            <header>
+                <!-- Breadcrumbs -->
+                <p class="crumbs"><a href="/">Home</a> / Sitemap</p>
+                <!-- Page Title -->
+                <h1 id="top" class="p-name">Sitemap</h1>
+            </header>
+
+            <!-- Page Body -->
+            <section class="e-content">
+$pages_section
+                <h2 id="interviews">Interviews</h2>
+                <ul>
+$items                </ul>
+
+            </section>
+HTML;
+
+    $page = render_page($site_dir, [
+        'SLUG'        => 'sitemap',
+        'TITLE'       => 'Sitemap',
+        'PUBLISHED'   => '2026-10-21',
+        'UPDATED'     => newest_date(array_merge($interviews, $entries['pages'])),
+        'DESCRIPTION' => 'Every page and interview on People And Blogs.',
+        'CONTENT'     => $content,
+    ]);
+
+    file_put_contents($site_dir . 'sitemap.html', $page);
+    log_msg('WROTE sitemap.html (' . count($entries['pages']) . " pages, $count Interviews)");
+}
+
+// ---------------------------------------------------------------------------
+// Feed
+// ---------------------------------------------------------------------------
+
+function interview_content(string $file, string $site_url): array {
+    $dom = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="UTF-8">' . file_get_contents($file));
+    libxml_clear_errors();
+    $xpath = new DOMXPath($dom);
+
+    $description = '';
+    $meta = $xpath->query('//meta[@name="description"]');
+    if ($meta->length > 0) {
+        $description = $meta->item(0)->getAttribute('content');
+    }
+
+    $section = $xpath->query('//section[contains(concat(" ", normalize-space(@class), " "), " e-content ")]');
+    if ($section->length === 0) {
+        return [$description, ''];
+    }
+    $node = $section->item(0);
+
+    // Feed readers need absolute links and image sources.
+    $base = rtrim($site_url, '/');
+    foreach ($xpath->query('.//*[@href or @src or @srcset]', $node) as $el) {
+        foreach (['href', 'src', 'srcset'] as $attr) {
+            $value = $el->getAttribute($attr);
+            if (strpos($value, '/') === 0 && strpos($value, '//') !== 0) {
+                $el->setAttribute($attr, $base . $value);
+            }
+        }
+    }
+
+    $html = '';
+    foreach ($node->childNodes as $child) {
+        $html .= $dom->saveHTML($child);
+    }
+    return [$description, trim($html)];
+}
+
+function bake_feed(string $site_dir, string $site_url, array $interviews): void {
+    $dom = new DOMDocument('1.0', 'UTF-8');
+
+    $rss = $dom->createElement('rss');
+    $rss->setAttribute('version', '2.0');
+    $rss->setAttribute('xmlns:content', 'http://purl.org/rss/1.0/modules/content/');
+    $rss->setAttribute('xmlns:atom', 'http://www.w3.org/2005/Atom');
+    $dom->appendChild($rss);
+
+    $channel = $dom->createElement('channel');
+    $rss->appendChild($channel);
+
+    $channel->appendChild($dom->createElement('title', 'People And Blogs'));
+    $channel->appendChild($dom->createElement('link', $site_url));
+    $channel->appendChild($dom->createElement('description', 'A weekly series where interesting people talk about themselves and their blogs.'));
+    $channel->appendChild($dom->createElement('language', 'en-US'));
+    // The newest Interview's date, not the build time, so a rebuild with no
+    // new content leaves the feed unchanged.
+    $channel->appendChild($dom->createElement('lastBuildDate', date(DATE_RSS, strtotime(newest_date($interviews)))));
+
+    $atom = $dom->createElement('atom:link');
+    $atom->setAttribute('href', $site_url . 'assets/rss.xml');
+    $atom->setAttribute('rel', 'self');
+    $atom->setAttribute('type', 'application/rss+xml');
+    $channel->appendChild($atom);
+
+    foreach ($interviews as $i) {
+        $file = $site_dir . ltrim($i['path'], '/') . '.html';
+        if (!file_exists($file)) {
+            log_msg('WARNING: no page for ' . $i['path']);
+            continue;
+        }
+        [$description, $content] = interview_content($file, $site_url);
+        $url = rtrim($site_url, '/') . $i['path'];
+
+        $item = $dom->createElement('item');
+        $channel->appendChild($item);
+
+        $title = $dom->createElement('title');
+        $title->appendChild($dom->createTextNode($i['title']));
+        $item->appendChild($title);
+        $item->appendChild($dom->createElement('link', $url));
+
+        $desc = $dom->createElement('description');
+        $desc->appendChild($dom->createTextNode($description));
+        $item->appendChild($desc);
+
+        $encoded = $dom->createElement('content:encoded');
+        $encoded->appendChild($dom->createCDATASection($content));
+        $item->appendChild($encoded);
+
+        $creator = $dom->createElement('author');
+        $creator->appendChild($dom->createTextNode('hello@peopleandblogs.com (' . $i['author'] . ')'));
+        $item->appendChild($creator);
+
+        $item->appendChild($dom->createElement('pubDate', date(DATE_RSS, strtotime($i['published']))));
+
+        $guid = $dom->createElement('guid', $url);
+        $guid->setAttribute('isPermaLink', 'true');
+        $item->appendChild($guid);
+    }
+
+    $dom->formatOutput = true;
+    file_put_contents($site_dir . 'assets/rss.xml', $dom->saveXML());
+    log_msg('WROTE assets/rss.xml (' . count($interviews) . ' Interviews)');
+}
+
+// ---------------------------------------------------------------------------
+// Run
+// ---------------------------------------------------------------------------
+
+// This script lives at <site>/assets/files/scripts/sitebuild.php, so the site
+// root is three directories up.
+$site_dir = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR;
+$site_url = 'https://peopleandblogs.com/';
+
+$entries = load_entries($site_dir, $site_url);
+
+log_msg('RUN  bake-interviews-index');
+bake_interviews_index($site_dir, $entries['interviews']);
+
+log_msg('RUN  bake-homepage');
+bake_homepage($site_dir, $entries['interviews']);
+
+log_msg('RUN  bake-sitemap');
+bake_sitemap($site_dir, $entries);
+
+log_msg('RUN  bake-feed');
+bake_feed($site_dir, $site_url, $entries['interviews']);
+
+log_msg('sitebuild done');
+exit(0);
