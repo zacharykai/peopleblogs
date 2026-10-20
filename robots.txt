@@ -1,6 +1,6 @@
 # --- Essentials
 
-Content-signal: search=yes,ai-train=yes,ai-input=yes
+Content-signal: search=yes,ai-train=no,ai-input=yes
 Sitemap: https://peopleandblogs.com/sitemap.xml
 
 # --- Allows
