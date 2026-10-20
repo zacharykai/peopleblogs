@@ -1,0 +1,1722 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:pb="https://peopleandblogs.com/sitemap-ext">
+
+    <!-- INTERVIEWS -->
+
+    <url>
+        <!-- Juhis -->
+        <pb:title>Juhis</pb:title>
+        <loc>https://peopleandblogs.com/interviews/juhis</loc>
+        <pb:published>2026-09-04</pb:published>
+        <lastmod>2026-09-04</lastmod>
+        <pb:content>Finnish community builder, writer, and developer at hamatti.org, on weekly blogging, writing from accumulated notes, and a Notion-to-Eleventy publishing workflow.</pb:content>
+        <pb:site>hamatti.org</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
+        <!-- Rusty -->
+        <pb:title>Rusty</pb:title>
+        <loc>https://peopleandblogs.com/interviews/rusty</loc>
+        <pb:published>2026-08-14</pb:published>
+        <lastmod>2026-08-14</lastmod>
+        <pb:content>software engineer and adjunct anthropology professor writing at Alien Induction, on burning out on niche blogs and hand-building a LAMP stack from scratch.</pb:content>
+        <pb:site>alien.c64sets.com</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
+        <!-- Christian -->
+        <pb:title>Christian</pb:title>
+        <loc>https://peopleandblogs.com/interviews/christian</loc>
+        <pb:published>2026-08-07</pb:published>
+        <lastmod>2026-08-07</lastmod>
+        <pb:content>IT Audit Manager and privacy/self-hosting enthusiast writing at cleberg.net, on Org mode, Weblorg, and building a blog on plain text and source control.</pb:content>
+        <pb:site>cleberg.net</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
+        <!-- Eetu -->
+        <pb:title>Eetu</pb:title>
+        <loc>https://peopleandblogs.com/interviews/eetu</loc>
+        <pb:published>2026-07-31</pb:published>
+        <lastmod>2026-07-31</lastmod>
+        <pb:content>writer of moonwriting, personal essays on technology, privacy, and blogging, on iA Writer, Pagecord, and finding the IndieWeb.</pb:content>
+        <pb:site>moonwriting.blog</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
+        <!-- Andy -->
+        <pb:title>Andy</pb:title>
+        <loc>https://peopleandblogs.com/interviews/workshopshed</loc>
+        <pb:published>2026-07-24</pb:published>
+        <lastmod>2026-07-24</lastmod>
+        <pb:content>making and repairing everything from furniture to electromechanical contraptions in a shed at the bottom of the garden, on WordPress, constraints, and blogging the build.</pb:content>
+        <pb:site>workshopshed.com</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
+        <!-- Brennan Kenneth Brown -->
+        <pb:title>Brennan Kenneth Brown</pb:title>
+        <loc>https://peopleandblogs.com/interviews/brennan</loc>
+        <pb:published>2026-07-17</pb:published>
+        <lastmod>2026-07-17</lastmod>
+        <pb:content>a Queer Red River Métis writer and web developer making a living blogging near-daily, on Eleventy, the IndieWeb, and owning your corner of the web.</pb:content>
+        <pb:site>brennan.day</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
+        <!-- Zachary Kai -->
+        <pb:title>Zachary Kai</pb:title>
+        <loc>https://peopleandblogs.com/interviews/zachary</loc>
+        <pb:published>2026-07-10</pb:published>
+        <lastmod>2026-07-10</lastmod>
+        <pb:content>the last guest of Manu's cycle and the series' new steward, on words, the indie web, and hand-typed HTML.</pb:content>
+        <pb:site>zacharykai.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Andy Baio -->
+        <pb:title>Andy Baio</pb:title>
+        <loc>https://peopleandblogs.com/interviews/andy</loc>
+        <pb:published>2026-07-03</pb:published>
+        <lastmod>2026-07-03</lastmod>
+        <pb:content>25 years of Waxy.org, running XOXO for over a decade, and coining the term "supercut".</pb:content>
+        <pb:site>waxy.org</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Anne Lee Steele -->
+        <pb:title>Anne Lee Steele</pb:title>
+        <loc>https://peopleandblogs.com/interviews/steele</loc>
+        <pb:published>2026-06-26</pb:published>
+        <lastmod>2026-06-26</lastmod>
+        <pb:content>a researcher, facilitator, and artist writing field notes from her own desktop.</pb:content>
+        <pb:site>aleesteele.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Edoardo -->
+        <pb:title>Edoardo</pb:title>
+        <loc>https://peopleandblogs.com/interviews/edoardo</loc>
+        <pb:published>2026-06-19</pb:published>
+        <lastmod>2026-06-19</lastmod>
+        <pb:content>a physicist's plain-text personal journal, written for curiosity's sake.</pb:content>
+        <pb:site>edoardob.blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Carl Barenbrug -->
+        <pb:title>Carl Barenbrug</pb:title>
+        <loc>https://peopleandblogs.com/interviews/carl</loc>
+        <pb:published>2026-06-12</pb:published>
+        <lastmod>2026-06-12</lastmod>
+        <pb:content>design curation in 2011, thinking in public since 2020.</pb:content>
+        <pb:site>carlbarenbrug.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Barry Hess -->
+        <pb:title>Barry Hess</pb:title>
+        <loc>https://peopleandblogs.com/interviews/barry</loc>
+        <pb:published>2026-06-05</pb:published>
+        <lastmod>2026-06-05</lastmod>
+        <pb:content>people and Blogs interview with Barry Hess about their personal blog and writing online.</pb:content>
+        <pb:site>bjhess.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- fLaMEd -->
+        <pb:title>fLaMEd</pb:title>
+        <loc>https://peopleandblogs.com/interviews/flamed</loc>
+        <pb:published>2026-05-29</pb:published>
+        <lastmod>2026-05-29</lastmod>
+        <pb:content>people and Blogs interview with fLaMEd about their personal blog and writing online.</pb:content>
+        <pb:site>flamedfury.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Piri -->
+        <pb:title>Piri</pb:title>
+        <loc>https://peopleandblogs.com/interviews/piri</loc>
+        <pb:published>2026-05-22</pb:published>
+        <lastmod>2026-05-22</lastmod>
+        <pb:content>a designer who can't remember a time without a blog.</pb:content>
+        <pb:site>pketh.org</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- RMF -->
+        <pb:title>RMF</pb:title>
+        <loc>https://peopleandblogs.com/interviews/rmf</loc>
+        <pb:published>2026-05-15</pb:published>
+        <lastmod>2026-05-15</lastmod>
+        <pb:content>an update box that grew rantier until it became a blog.</pb:content>
+        <pb:site>baccyflap.com/prs/blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nicola Losito -->
+        <pb:title>Nicola Losito</pb:title>
+        <loc>https://peopleandblogs.com/interviews/nicola</loc>
+        <pb:published>2026-05-08</pb:published>
+        <lastmod>2026-05-08</lastmod>
+        <pb:content>an early Italian blogger, posting since Splinder in 2003.</pb:content>
+        <pb:site>nicolalosito.it</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Hyde Stevenson -->
+        <pb:title>Hyde Stevenson</pb:title>
+        <loc>https://peopleandblogs.com/interviews/hyde</loc>
+        <pb:published>2026-05-01</pb:published>
+        <lastmod>2026-05-01</lastmod>
+        <pb:content>from Debian how-tos in 2001 to a long life writing online.</pb:content>
+        <pb:site>lazybea.rs</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nicolas Solerieu -->
+        <pb:title>Nicolas Solerieu</pb:title>
+        <loc>https://peopleandblogs.com/interviews/solerieu</loc>
+        <pb:published>2026-04-24</pb:published>
+        <lastmod>2026-04-24</lastmod>
+        <pb:content>a domain of vowel-less initials, and a wish to stay a little hidden.</pb:content>
+        <pb:site>slrncl.com/blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- JTR -->
+        <pb:title>JTR</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jtr</loc>
+        <pb:published>2026-04-17</pb:published>
+        <lastmod>2026-04-17</lastmod>
+        <pb:content>a quest to learn technology, recorded one note at a time.</pb:content>
+        <pb:site>taonaw.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Frank Meeuwsen -->
+        <pb:title>Frank Meeuwsen</pb:title>
+        <loc>https://peopleandblogs.com/interviews/meeuwsen</loc>
+        <pb:published>2026-04-10</pb:published>
+        <lastmod>2026-04-10</lastmod>
+        <pb:content>the orange button in 2000 that first introduced him to blogs.</pb:content>
+        <pb:site>blog.frankmeeuwsen.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Anthony Nelzin-Santos -->
+        <pb:title>Anthony Nelzin-Santos</pb:title>
+        <loc>https://peopleandblogs.com/interviews/anthony</loc>
+        <pb:published>2026-04-03</pb:published>
+        <lastmod>2026-04-03</lastmod>
+        <pb:content>growing up at the dawn of the web, before anyone knew its shape.</pb:content>
+        <pb:site>z1nz0l1n.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nikhil Anand -->
+        <pb:title>Nikhil Anand</pb:title>
+        <loc>https://peopleandblogs.com/interviews/nikhil</loc>
+        <pb:published>2026-03-27</pb:published>
+        <lastmod>2026-03-27</lastmod>
+        <pb:content>blogging since 2003, in the lineage of Kottke and Zeldman.</pb:content>
+        <pb:site>nikhil.io</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Melanie Richards -->
+        <pb:title>Melanie Richards</pb:title>
+        <loc>https://peopleandblogs.com/interviews/melanie</loc>
+        <pb:published>2026-03-20</pb:published>
+        <lastmod>2026-03-20</lastmod>
+        <pb:content>on the web, design, and a years-long monthly Learning Log.</pb:content>
+        <pb:site>melanie-richards.com/blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Patrick Rhone -->
+        <pb:title>Patrick Rhone</pb:title>
+        <loc>https://peopleandblogs.com/interviews/patrick</loc>
+        <pb:published>2026-03-13</pb:published>
+        <lastmod>2026-03-13</lastmod>
+        <pb:content>Rhoneisms — kept since 2003, with roots reaching back even further.</pb:content>
+        <pb:site>patrickrhone.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Eric Schwarz -->
+        <pb:title>Eric Schwarz</pb:title>
+        <loc>https://peopleandblogs.com/interviews/eric</loc>
+        <pb:published>2026-03-06</pb:published>
+        <lastmod>2026-03-06</lastmod>
+        <pb:content>a software 'business' name from his TRS-80 days, reborn as a blog.</pb:content>
+        <pb:site>schwarztech.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Dominik Schwind -->
+        <pb:title>Dominik Schwind</pb:title>
+        <loc>https://peopleandblogs.com/interviews/dominik</loc>
+        <pb:published>2026-02-27</pb:published>
+        <lastmod>2026-02-27</lastmod>
+        <pb:content>learning HTML from a game manual, before he even had the internet.</pb:content>
+        <pb:site>lostfocus.de</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Stefano Verna -->
+        <pb:title>Stefano Verna</pb:title>
+        <loc>https://peopleandblogs.com/interviews/stefano</loc>
+        <pb:published>2026-02-20</pb:published>
+        <lastmod>2026-02-20</lastmod>
+        <pb:content>a Blogger-era blog where he even met his future wife.</pb:content>
+        <pb:site>squeaki.sh</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- David Cain -->
+        <pb:title>David Cain</pb:title>
+        <loc>https://peopleandblogs.com/interviews/cain</loc>
+        <pb:published>2026-02-13</pb:published>
+        <lastmod>2026-02-13</lastmod>
+        <pb:content>Raptitude — a blog about getting better at being human.</pb:content>
+        <pb:site>raptitude.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Frances -->
+        <pb:title>Frances</pb:title>
+        <loc>https://peopleandblogs.com/interviews/frances</loc>
+        <pb:published>2026-02-06</pb:published>
+        <lastmod>2026-02-06</lastmod>
+        <pb:content>a fresh burst of indie-web enthusiasm, decades after Geocities.</pb:content>
+        <pb:site>francescrossley.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nikita Prokopov -->
+        <pb:title>Nikita Prokopov</pb:title>
+        <loc>https://peopleandblogs.com/interviews/nikita</loc>
+        <pb:published>2026-01-30</pb:published>
+        <lastmod>2026-01-30</lastmod>
+        <pb:content>from heated LiveJournal debates to writing under his own name.</pb:content>
+        <pb:site>tonsky.me</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ryan -->
+        <pb:title>Ryan</pb:title>
+        <loc>https://peopleandblogs.com/interviews/ryan</loc>
+        <pb:published>2026-01-23</pb:published>
+        <lastmod>2026-01-23</lastmod>
+        <pb:content>online since 1994 — only the second student on his college's server.</pb:content>
+        <pb:site>laze.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Yancey Strickler -->
+        <pb:title>Yancey Strickler</pb:title>
+        <loc>https://peopleandblogs.com/interviews/yancey</loc>
+        <pb:published>2026-01-16</pb:published>
+        <lastmod>2026-01-16</lastmod>
+        <pb:content>a music journalist with more opinions than places to print them.</pb:content>
+        <pb:site>ystrickler.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Bix Frankonis -->
+        <pb:title>Bix Frankonis</pb:title>
+        <loc>https://peopleandblogs.com/interviews/bix</loc>
+        <pb:published>2026-01-09</pb:published>
+        <lastmod>2026-01-09</lastmod>
+        <pb:content>a modern blogging era reclaimed, one bix.blog post at a time.</pb:content>
+        <pb:site>bix.blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- V.H. Belvadi -->
+        <pb:title>V.H. Belvadi</pb:title>
+        <loc>https://peopleandblogs.com/interviews/belvadi</loc>
+        <pb:published>2026-01-02</pb:published>
+        <lastmod>2026-01-02</lastmod>
+        <pb:content>from a magazine explainer to hand-coded pages and a lasting blog.</pb:content>
+        <pb:site>vhbelvadi.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Lars-Christian Simonsen -->
+        <pb:title>Lars-Christian Simonsen</pb:title>
+        <loc>https://peopleandblogs.com/interviews/lars</loc>
+        <pb:published>2025-12-26</pb:published>
+        <lastmod>2025-12-26</lastmod>
+        <pb:content>hooked at a Norwegian internet café in 1995, and online ever since.</pb:content>
+        <pb:site>lars-christian.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Kathleen Fisher -->
+        <pb:title>Kathleen Fisher</pb:title>
+        <loc>https://peopleandblogs.com/interviews/kathleen</loc>
+        <pb:published>2025-12-19</pb:published>
+        <lastmod>2025-12-19</lastmod>
+        <pb:content>an annual Christmas-card spoof that turned into a love of writing.</pb:content>
+        <pb:site>aspeckledtrout.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nick Heer -->
+        <pb:title>Nick Heer</pb:title>
+        <loc>https://peopleandblogs.com/interviews/heer</loc>
+        <pb:published>2025-12-12</pb:published>
+        <lastmod>2025-12-12</lastmod>
+        <pb:content>Pixel Envy, stripped to text so the focus could be the writing.</pb:content>
+        <pb:site>pxlnv.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Stephanie Stimac -->
+        <pb:title>Stephanie Stimac</pb:title>
+        <loc>https://peopleandblogs.com/interviews/stephanie</loc>
+        <pb:published>2025-12-05</pb:published>
+        <lastmod>2025-12-05</lastmod>
+        <pb:content>from a high-school LiveJournal to writing about the web itself.</pb:content>
+        <pb:site>blog.stephaniestimac.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Karen -->
+        <pb:title>Karen</pb:title>
+        <loc>https://peopleandblogs.com/interviews/karen</loc>
+        <pb:published>2025-11-28</pb:published>
+        <lastmod>2025-11-28</lastmod>
+        <pb:content>blogging since the 'weblog' and 'online journal' days of 2001.</pb:content>
+        <pb:site>chronosaur.us</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Alexandra Wolfe -->
+        <pb:title>Alexandra Wolfe</pb:title>
+        <loc>https://peopleandblogs.com/interviews/wolfe</loc>
+        <pb:published>2025-11-21</pb:published>
+        <lastmod>2025-11-21</lastmod>
+        <pb:content>stumbling from MySpace into hand-built HTML, like everyone did.</pb:content>
+        <pb:site>wrywriter.ca</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nic Chan -->
+        <pb:title>Nic Chan</pb:title>
+        <loc>https://peopleandblogs.com/interviews/nic</loc>
+        <pb:published>2025-11-14</pb:published>
+        <lastmod>2025-11-14</lastmod>
+        <pb:content>blogging to prove a freelancer is a real, trustworthy person.</pb:content>
+        <pb:site>nicchan.me</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Robb Knight -->
+        <pb:title>Robb Knight</pb:title>
+        <loc>https://peopleandblogs.com/interviews/robb</loc>
+        <pb:published>2025-11-07</pb:published>
+        <lastmod>2025-11-07</lastmod>
+        <pb:content>after a graveyard of abandoned blogs, the one that finally stuck.</pb:content>
+        <pb:site>rknight.me</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Frank Chimero -->
+        <pb:title>Frank Chimero</pb:title>
+        <loc>https://peopleandblogs.com/interviews/frank</loc>
+        <pb:published>2025-10-31</pb:published>
+        <lastmod>2025-10-31</lastmod>
+        <pb:content>a designer-teacher thinking out loud about his craft.</pb:content>
+        <pb:site>frankchimero.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Romina Malta -->
+        <pb:title>Romina Malta</pb:title>
+        <loc>https://peopleandblogs.com/interviews/romina</loc>
+        <pb:published>2025-10-24</pb:published>
+        <lastmod>2025-10-24</lastmod>
+        <pb:content>a slower space to think through writing, always in progress.</pb:content>
+        <pb:site>romi.link</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Alice -->
+        <pb:title>Alice</pb:title>
+        <loc>https://peopleandblogs.com/interviews/alice</loc>
+        <pb:published>2025-10-17</pb:published>
+        <lastmod>2025-10-17</lastmod>
+        <pb:content>The Wallflower Digest, born from boredom and a need for a goal.</pb:content>
+        <pb:site>thewallflowerdigest.co.uk</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Linda Ma -->
+        <pb:title>Linda Ma</pb:title>
+        <loc>https://peopleandblogs.com/interviews/linda</loc>
+        <pb:published>2025-10-10</pb:published>
+        <lastmod>2025-10-10</lastmod>
+        <pb:content>on the sudden, surprising need to write in public.</pb:content>
+        <pb:site>midnightpond.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Blake Watson -->
+        <pb:title>Blake Watson</pb:title>
+        <loc>https://peopleandblogs.com/interviews/blake</loc>
+        <pb:published>2025-10-03</pb:published>
+        <lastmod>2025-10-03</lastmod>
+        <pb:content>hooked on making websites since a high-school sports site.</pb:content>
+        <pb:site>blakewatson.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Kris Howard -->
+        <pb:title>Kris Howard</pb:title>
+        <loc>https://peopleandblogs.com/interviews/kris</loc>
+        <pb:published>2025-09-26</pb:published>
+        <lastmod>2025-09-26</lastmod>
+        <pb:content>from a dreaded dining-hall job to learning HTML and never stopping.</pb:content>
+        <pb:site>web-goddess.org</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Robert Birming -->
+        <pb:title>Robert Birming</pb:title>
+        <loc>https://peopleandblogs.com/interviews/birming</loc>
+        <pb:published>2025-09-19</pb:published>
+        <lastmod>2025-09-19</lastmod>
+        <pb:content>blogging since 2002, from a blog once called 'Smidigt'.</pb:content>
+        <pb:site>birming.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jack Baty -->
+        <pb:title>Jack Baty</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jack</loc>
+        <pb:published>2025-09-12</pb:published>
+        <lastmod>2025-09-12</lastmod>
+        <pb:content>which blog? the late-90s habit he could never quit.</pb:content>
+        <pb:site>baty.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Louie Mantia -->
+        <pb:title>Louie Mantia</pb:title>
+        <loc>https://peopleandblogs.com/interviews/louie</loc>
+        <pb:published>2025-09-05</pb:published>
+        <lastmod>2025-09-05</lastmod>
+        <pb:content>a fifteen-year-old's PHP-powered site, proudly his own.</pb:content>
+        <pb:site>lmnt.me</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Courtney -->
+        <pb:title>Courtney</pb:title>
+        <loc>https://peopleandblogs.com/interviews/courtney</loc>
+        <pb:published>2025-08-29</pb:published>
+        <lastmod>2025-08-29</lastmod>
+        <pb:content>a decades-long discomfort with the word 'blog'.</pb:content>
+        <pb:site>netigen.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Tom Critchlow -->
+        <pb:title>Tom Critchlow</pb:title>
+        <loc>https://peopleandblogs.com/interviews/critchlow</loc>
+        <pb:published>2025-08-22</pb:published>
+        <lastmod>2025-08-22</lastmod>
+        <pb:content>from teenage Elfwood poetry and poker forums to writing on his own terms.</pb:content>
+        <pb:site>tomcritchlow.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Loren Stephens -->
+        <pb:title>Loren Stephens</pb:title>
+        <loc>https://peopleandblogs.com/interviews/loren</loc>
+        <pb:published>2025-08-15</pb:published>
+        <lastmod>2025-08-15</lastmod>
+        <pb:content>several blogs, and the one that stuck after switching to Apple.</pb:content>
+        <pb:site>ldstephens.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Alexandra -->
+        <pb:title>Alexandra</pb:title>
+        <loc>https://peopleandblogs.com/interviews/alexandra</loc>
+        <pb:published>2025-08-08</pb:published>
+        <lastmod>2025-08-08</lastmod>
+        <pb:content>the library of alexandra, where she rambles as long as she likes.</pb:content>
+        <pb:site>xandra.cc</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Emma Goto -->
+        <pb:title>Emma Goto</pb:title>
+        <loc>https://peopleandblogs.com/interviews/emma</loc>
+        <pb:published>2025-08-01</pb:published>
+        <lastmod>2025-08-01</lastmod>
+        <pb:content>writing her way into confidence as a programmer.</pb:content>
+        <pb:site>emgoto.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Marisabel Munoz -->
+        <pb:title>Marisabel Munoz</pb:title>
+        <loc>https://peopleandblogs.com/interviews/marisabel</loc>
+        <pb:published>2025-07-25</pb:published>
+        <lastmod>2025-07-25</lastmod>
+        <pb:content>a Java-learning log that grew right alongside her career.</pb:content>
+        <pb:site>marisabel.nl</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Alex Sirac -->
+        <pb:title>Alex Sirac</pb:title>
+        <loc>https://peopleandblogs.com/interviews/alex</loc>
+        <pb:published>2025-07-18</pb:published>
+        <lastmod>2025-07-18</lastmod>
+        <pb:content>from a butterfly-strewn French pre-teen blog to now.</pb:content>
+        <pb:site>alexsirac.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- BSAG -->
+        <pb:title>BSAG</pb:title>
+        <loc>https://peopleandblogs.com/interviews/bsag</loc>
+        <pb:published>2025-07-11</pb:published>
+        <lastmod>2025-07-11</lastmod>
+        <pb:content>a technically-minded weblog, kept since the 'weblog' days of 2002.</pb:content>
+        <pb:site>rousette.org.uk</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nick Simson -->
+        <pb:title>Nick Simson</pb:title>
+        <loc>https://peopleandblogs.com/interviews/nick</loc>
+        <pb:published>2025-07-04</pb:published>
+        <lastmod>2025-07-04</lastmod>
+        <pb:content>a design-portfolio requirement that turned into a lasting site.</pb:content>
+        <pb:site>nicksimson.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- David Wertheimer -->
+        <pb:title>David Wertheimer</pb:title>
+        <loc>https://peopleandblogs.com/interviews/david</loc>
+        <pb:published>2025-06-27</pb:published>
+        <lastmod>2025-06-27</lastmod>
+        <pb:content>a personal page from 1996, when the web reinvented itself monthly.</pb:content>
+        <pb:site>netwert.com/ideapad</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Dave Rupert -->
+        <pb:title>Dave Rupert</pb:title>
+        <loc>https://peopleandblogs.com/interviews/dave</loc>
+        <pb:published>2025-06-20</pb:published>
+        <lastmod>2025-06-20</lastmod>
+        <pb:content>the third incarnation of a blog that began as a high-school zine.</pb:content>
+        <pb:site>daverupert.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- James A. Reeves -->
+        <pb:title>James A. Reeves</pb:title>
+        <loc>https://peopleandblogs.com/interviews/reeves</loc>
+        <pb:published>2025-06-13</pb:published>
+        <lastmod>2025-06-13</lastmod>
+        <pb:content>from Big American Night to crisscrossing a paranoid America.</pb:content>
+        <pb:site>jamesreeves.co</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Benji -->
+        <pb:title>Benji</pb:title>
+        <loc>https://peopleandblogs.com/interviews/benji</loc>
+        <pb:published>2025-06-06</pb:published>
+        <lastmod>2025-06-06</lastmod>
+        <pb:content>past a graveyard of abandoned project blogs, one that stays.</pb:content>
+        <pb:site>benji.dog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Sebastián Monía -->
+        <pb:title>Sebastián Monía</pb:title>
+        <loc>https://peopleandblogs.com/interviews/sebastian</loc>
+        <pb:published>2025-05-30</pb:published>
+        <lastmod>2025-05-30</lastmod>
+        <pb:content>finally blogging, after years of thinking it was for the more qualified.</pb:content>
+        <pb:site>site.sebasmonia.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Seth Werkheiser -->
+        <pb:title>Seth Werkheiser</pb:title>
+        <loc>https://peopleandblogs.com/interviews/seth</loc>
+        <pb:published>2025-05-23</pb:published>
+        <lastmod>2025-05-23</lastmod>
+        <pb:content>back to blogging in 2018, salvaging old words from the Wayback Machine.</pb:content>
+        <pb:site>sethw.xyz</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Watts Martin -->
+        <pb:title>Watts Martin</pb:title>
+        <loc>https://peopleandblogs.com/interviews/watts</loc>
+        <pb:published>2025-05-16</pb:published>
+        <lastmod>2025-05-16</lastmod>
+        <pb:content>Coyote Tracks — musings on tech, an absurdly long time in the making.</pb:content>
+        <pb:site>coyotetracks.org/blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Anh -->
+        <pb:title>Anh</pb:title>
+        <loc>https://peopleandblogs.com/interviews/anh</loc>
+        <pb:published>2025-05-09</pb:published>
+        <lastmod>2025-05-09</lastmod>
+        <pb:content>a shy nerd's comfortable drift toward oversharing online.</pb:content>
+        <pb:site>anhvn.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Alexandra Deschamps-Sonsino -->
+        <pb:title>Alexandra Deschamps-Sonsino</pb:title>
+        <loc>https://peopleandblogs.com/interviews/sonsino</loc>
+        <pb:published>2025-05-02</pb:published>
+        <lastmod>2025-05-02</lastmod>
+        <pb:content>a designer who hated PHP and kept blogging anyway, since 2005.</pb:content>
+        <pb:site>designswarm.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Frills -->
+        <pb:title>Frills</pb:title>
+        <loc>https://peopleandblogs.com/interviews/frills</loc>
+        <pb:published>2025-04-25</pb:published>
+        <lastmod>2025-04-25</lastmod>
+        <pb:content>pulled into the IndieWeb by sprawling links upon links.</pb:content>
+        <pb:site>frills.dev</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jeremy Keith -->
+        <pb:title>Jeremy Keith</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jeremy</loc>
+        <pb:published>2025-04-18</pb:published>
+        <lastmod>2025-04-18</lastmod>
+        <pb:content>from band sites in 1990s Germany to a cornerstone of the IndieWeb.</pb:content>
+        <pb:site>adactio.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jedda -->
+        <pb:title>Jedda</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jedda</loc>
+        <pb:published>2025-04-11</pb:published>
+        <lastmod>2025-04-11</lastmod>
+        <pb:content>an angsty teenager's words, carried across a dozen platforms.</pb:content>
+        <pb:site>jeddacp.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Matt Webb -->
+        <pb:title>Matt Webb</pb:title>
+        <loc>https://peopleandblogs.com/interviews/webb</loc>
+        <pb:published>2025-04-04</pb:published>
+        <lastmod>2025-04-04</lastmod>
+        <pb:content>blogging since 2000, back when he was building web toys like Dirk.</pb:content>
+        <pb:site>interconnected.org/home</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Maya -->
+        <pb:title>Maya</pb:title>
+        <loc>https://peopleandblogs.com/interviews/maya</loc>
+        <pb:published>2025-03-28</pb:published>
+        <lastmod>2025-03-28</lastmod>
+        <pb:content>an eavesdropper's notebook, for the worlds moving parallel to ours.</pb:content>
+        <pb:site>maya.land</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ben Borgers -->
+        <pb:title>Ben Borgers</pb:title>
+        <loc>https://peopleandblogs.com/interviews/borgers</loc>
+        <pb:published>2025-03-21</pb:published>
+        <lastmod>2025-03-21</lastmod>
+        <pb:content>high-school programming posts that quietly found an audience.</pb:content>
+        <pb:site>benborgers.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Keenan -->
+        <pb:title>Keenan</pb:title>
+        <loc>https://peopleandblogs.com/interviews/keenan</loc>
+        <pb:published>2025-03-14</pb:published>
+        <lastmod>2025-03-14</lastmod>
+        <pb:content>a lifelong search for a little place that's perfectly him.</pb:content>
+        <pb:site>gkeenan.co</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- James -->
+        <pb:title>James</pb:title>
+        <loc>https://peopleandblogs.com/interviews/james</loc>
+        <pb:published>2025-03-07</pb:published>
+        <lastmod>2025-03-07</lastmod>
+        <pb:content>a place to write and tinker, found alongside the IndieWeb.</pb:content>
+        <pb:site>jamesg.blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Marco Giancotti -->
+        <pb:title>Marco Giancotti</pb:title>
+        <loc>https://peopleandblogs.com/interviews/marco</loc>
+        <pb:published>2025-02-28</pb:published>
+        <lastmod>2025-02-28</lastmod>
+        <pb:content>interdisciplinary musings from an 'undercover physics' career.</pb:content>
+        <pb:site>aethermug.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ben Werdmuller -->
+        <pb:title>Ben Werdmuller</pb:title>
+        <loc>https://peopleandblogs.com/interviews/ben</loc>
+        <pb:published>2025-02-21</pb:published>
+        <lastmod>2025-02-21</lastmod>
+        <pb:content>blogging since 1998, careening across platforms he often built himself.</pb:content>
+        <pb:site>werd.io</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Max Kapur -->
+        <pb:title>Max Kapur</pb:title>
+        <loc>https://peopleandblogs.com/interviews/max</loc>
+        <pb:published>2025-02-14</pb:published>
+        <lastmod>2025-02-14</lastmod>
+        <pb:content>a pianist's blog, started to own his own Google results.</pb:content>
+        <pb:site>maxkapur.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Lou Plummer -->
+        <pb:title>Lou Plummer</pb:title>
+        <loc>https://peopleandblogs.com/interviews/lou</loc>
+        <pb:published>2025-02-07</pb:published>
+        <lastmod>2025-02-07</lastmod>
+        <pb:content>a 90s GeoCities blog named after an obscure ballplayer.</pb:content>
+        <pb:site>louplummer.lol</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Donny Truong -->
+        <pb:title>Donny Truong</pb:title>
+        <loc>https://peopleandblogs.com/interviews/donny</loc>
+        <pb:published>2025-01-31</pb:published>
+        <lastmod>2025-01-31</lastmod>
+        <pb:content>blogging since 2003 to master a second language through design.</pb:content>
+        <pb:site>visualgui.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ava -->
+        <pb:title>Ava</pb:title>
+        <loc>https://peopleandblogs.com/interviews/ava</loc>
+        <pb:published>2025-01-24</pb:published>
+        <lastmod>2025-01-24</lastmod>
+        <pb:content>documenting the tinkering — until life had other plans.</pb:content>
+        <pb:site>blog.avas.space</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Annie Mueller -->
+        <pb:title>Annie Mueller</pb:title>
+        <loc>https://peopleandblogs.com/interviews/annie</loc>
+        <pb:published>2025-01-17</pb:published>
+        <lastmod>2025-01-17</lastmod>
+        <pb:content>a lifelong journaler who blogged her way out of the platforms.</pb:content>
+        <pb:site>anniemueller.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Steven Garrity -->
+        <pb:title>Steven Garrity</pb:title>
+        <loc>https://peopleandblogs.com/interviews/steven</loc>
+        <pb:published>2025-01-10</pb:published>
+        <lastmod>2025-01-10</lastmod>
+        <pb:content>Acts of Volition, started with friends in the year 2000.</pb:content>
+        <pb:site>actsofvolition.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Pauline P. Narvas -->
+        <pb:title>Pauline P. Narvas</pb:title>
+        <loc>https://peopleandblogs.com/interviews/pauline</loc>
+        <pb:published>2025-01-03</pb:published>
+        <lastmod>2025-01-03</lastmod>
+        <pb:content>from a RuneScape dream to a journey through tech, written down.</pb:content>
+        <pb:site>pawlean.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jatan Mehta -->
+        <pb:title>Jatan Mehta</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jatan</loc>
+        <pb:published>2024-12-27</pb:published>
+        <lastmod>2024-12-27</lastmod>
+        <pb:content>sharing the excitement of space, one post at a time, since seventeen.</pb:content>
+        <pb:site>journal.jatan.space</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Zinzy -->
+        <pb:title>Zinzy</pb:title>
+        <loc>https://peopleandblogs.com/interviews/zinzy</loc>
+        <pb:published>2024-12-20</pb:published>
+        <lastmod>2024-12-20</lastmod>
+        <pb:content>personal websites as rooms, as homes that outlast the feed.</pb:content>
+        <pb:site>zinzy.website</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Chris DeLuca -->
+        <pb:title>Chris DeLuca</pb:title>
+        <loc>https://peopleandblogs.com/interviews/deluca</loc>
+        <pb:published>2024-12-13</pb:published>
+        <lastmod>2024-12-13</lastmod>
+        <pb:content>writing through a leukemia diagnosis and a crashed economy.</pb:content>
+        <pb:site>chrisdeluca.me</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Erica Fustero -->
+        <pb:title>Erica Fustero</pb:title>
+        <loc>https://peopleandblogs.com/interviews/erica</loc>
+        <pb:published>2024-12-06</pb:published>
+        <lastmod>2024-12-06</lastmod>
+        <pb:content>from punk-rock forums to LiveJournal, Fotolog, and beyond.</pb:content>
+        <pb:site>ericafustero.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Lucy Bellwood -->
+        <pb:title>Lucy Bellwood</pb:title>
+        <loc>https://peopleandblogs.com/interviews/lucy</loc>
+        <pb:published>2024-11-29</pb:published>
+        <lastmod>2024-11-29</lastmod>
+        <pb:content>a gap-year travel blog at seventeen that's somehow still up.</pb:content>
+        <pb:site>lucybellwood.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Em -->
+        <pb:title>Em</pb:title>
+        <loc>https://peopleandblogs.com/interviews/em</loc>
+        <pb:published>2024-11-22</pb:published>
+        <lastmod>2024-11-22</lastmod>
+        <pb:content>from avid lurker to her own blog, on an unremarkable Saturday.</pb:content>
+        <pb:site>conscienceround.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Sara Jakša -->
+        <pb:title>Sara Jakša</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jaksa</loc>
+        <pb:published>2024-11-15</pb:published>
+        <lastmod>2024-11-15</lastmod>
+        <pb:content>a blog that began over coffee after a Toastmasters meeting.</pb:content>
+        <pb:site>sarajaksa.eu</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Dalton Mabery -->
+        <pb:title>Dalton Mabery</pb:title>
+        <loc>https://peopleandblogs.com/interviews/dalton</loc>
+        <pb:published>2024-11-08</pb:published>
+        <lastmod>2024-11-08</lastmod>
+        <pb:content>writing because the people he admires in history always did.</pb:content>
+        <pb:site>dltn.io</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Westley Winks -->
+        <pb:title>Westley Winks</pb:title>
+        <loc>https://peopleandblogs.com/interviews/westley</loc>
+        <pb:published>2024-11-01</pb:published>
+        <lastmod>2024-11-01</lastmod>
+        <pb:content>a blog as your brain, over time, on the internet.</pb:content>
+        <pb:site>wwinks.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Denny Henke -->
+        <pb:title>Denny Henke</pb:title>
+        <loc>https://peopleandblogs.com/interviews/denny</loc>
+        <pb:published>2024-10-25</pb:published>
+        <lastmod>2024-10-25</lastmod>
+        <pb:content>a community activist's zines, carried onto the web.</pb:content>
+        <pb:site>beardystarstuff.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Steyn Viljoen -->
+        <pb:title>Steyn Viljoen</pb:title>
+        <loc>https://peopleandblogs.com/interviews/steyn</loc>
+        <pb:published>2024-10-18</pb:published>
+        <lastmod>2024-10-18</lastmod>
+        <pb:content>from a consciousness coach's first posts to many iterations since.</pb:content>
+        <pb:site>viljoen.space</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Chris O'Donnell -->
+        <pb:title>Chris O'Donnell</pb:title>
+        <loc>https://peopleandblogs.com/interviews/donnell</loc>
+        <pb:published>2024-10-11</pb:published>
+        <lastmod>2024-10-11</lastmod>
+        <pb:content>a blog and a career, intertwined since New Year's Eve 1995.</pb:content>
+        <pb:site>odonnellweb.com/pelican</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Xanthe Tynehorne -->
+        <pb:title>Xanthe Tynehorne</pb:title>
+        <loc>https://peopleandblogs.com/interviews/xanthe</loc>
+        <pb:published>2024-10-04</pb:published>
+        <lastmod>2024-10-04</lastmod>
+        <pb:content>born with the internet in her blood, at the tail end of Geocities.</pb:content>
+        <pb:site>satyrs.eu</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Justin Duke -->
+        <pb:title>Justin Duke</pb:title>
+        <loc>https://peopleandblogs.com/interviews/justin</loc>
+        <pb:published>2024-09-27</pb:published>
+        <lastmod>2024-09-27</lastmod>
+        <pb:content>a résumé-padding tech blog he unexpectedly fell for.</pb:content>
+        <pb:site>jmduke.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Giles Turnbull -->
+        <pb:title>Giles Turnbull</pb:title>
+        <loc>https://peopleandblogs.com/interviews/giles</loc>
+        <pb:published>2024-09-20</pb:published>
+        <lastmod>2024-09-20</lastmod>
+        <pb:content>a journalist who learned HTML to cover the web, then never stopped.</pb:content>
+        <pb:site>gilest.org</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Naz Hamid -->
+        <pb:title>Naz Hamid</pb:title>
+        <loc>https://peopleandblogs.com/interviews/naz</loc>
+        <pb:published>2024-09-13</pb:published>
+        <lastmod>2024-09-13</lastmod>
+        <pb:content>inspired by the Blogger pioneers, online since 1999.</pb:content>
+        <pb:site>nazhamid.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Steve Ledlow -->
+        <pb:title>Steve Ledlow</pb:title>
+        <loc>https://peopleandblogs.com/interviews/steve</loc>
+        <pb:published>2024-09-06</pb:published>
+        <lastmod>2024-09-06</lastmod>
+        <pb:content>collapsing exhausting multiple blogs into one tangible life.</pb:content>
+        <pb:site>tangiblelife.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Marty Day -->
+        <pb:title>Marty Day</pb:title>
+        <loc>https://peopleandblogs.com/interviews/marty</loc>
+        <pb:published>2024-08-30</pb:published>
+        <lastmod>2024-08-30</lastmod>
+        <pb:content>a webcomic, a breakup, and a corner of the web to call his own.</pb:content>
+        <pb:site>blast-o-rama.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Robert Kingett -->
+        <pb:title>Robert Kingett</pb:title>
+        <loc>https://peopleandblogs.com/interviews/robert</loc>
+        <pb:published>2024-08-24</pb:published>
+        <lastmod>2024-08-24</lastmod>
+        <pb:content>an unapologetic blog that refuses to be beholden to any platform.</pb:content>
+        <pb:site>robertkingett.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ploum -->
+        <pb:title>Ploum</pb:title>
+        <loc>https://peopleandblogs.com/interviews/ploum</loc>
+        <pb:published>2024-08-16</pb:published>
+        <lastmod>2024-08-16</lastmod>
+        <pb:content>online since 1998, from a hand-updated journal to a popular wiki.</pb:content>
+        <pb:site>ploum.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Georgie Cooke -->
+        <pb:title>Georgie Cooke</pb:title>
+        <loc>https://peopleandblogs.com/interviews/georgie</loc>
+        <pb:published>2024-08-09</pb:published>
+        <lastmod>2024-08-09</lastmod>
+        <pb:content>from a Neopets ban to a lifelong coding playground.</pb:content>
+        <pb:site>hey.georgie.nu</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Anne Sturdivant -->
+        <pb:title>Anne Sturdivant</pb:title>
+        <loc>https://peopleandblogs.com/interviews/anne</loc>
+        <pb:published>2024-08-02</pb:published>
+        <lastmod>2024-08-02</lastmod>
+        <pb:content>several blogs, a long burnout, and the way back to the web.</pb:content>
+        <pb:site>weblog.anniegreens.lol</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Daniel Miller -->
+        <pb:title>Daniel Miller</pb:title>
+        <loc>https://peopleandblogs.com/interviews/daniel</loc>
+        <pb:published>2024-07-26</pb:published>
+        <lastmod>2024-07-26</lastmod>
+        <pb:content>a public notebook, kept in the spirit of personal knowledge management.</pb:content>
+        <pb:site>daniel.industries</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Luke Harris -->
+        <pb:title>Luke Harris</pb:title>
+        <loc>https://peopleandblogs.com/interviews/luke</loc>
+        <pb:published>2024-07-19</pb:published>
+        <lastmod>2024-07-19</lastmod>
+        <pb:content>a spot all his own, inspired by forum signature links.</pb:content>
+        <pb:site>lkhrs.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Andrew Stephens -->
+        <pb:title>Andrew Stephens</pb:title>
+        <loc>https://peopleandblogs.com/interviews/andrew</loc>
+        <pb:published>2024-07-12</pb:published>
+        <lastmod>2024-07-12</lastmod>
+        <pb:content>contributing his own content to the web, because it seemed only fair.</pb:content>
+        <pb:site>sheep.horse</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Anton Podviaznikov -->
+        <pb:title>Anton Podviaznikov</pb:title>
+        <loc>https://peopleandblogs.com/interviews/anton</loc>
+        <pb:published>2024-07-05</pb:published>
+        <lastmod>2024-07-05</lastmod>
+        <pb:content>a site born from falling in love with the web itself.</pb:content>
+        <pb:site>podviaznikov.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Alison Wilder -->
+        <pb:title>Alison Wilder</pb:title>
+        <loc>https://peopleandblogs.com/interviews/alison</loc>
+        <pb:published>2024-06-28</pb:published>
+        <lastmod>2024-06-28</lastmod>
+        <pb:content>an outlet to write, and a secret hope of being a real writer.</pb:content>
+        <pb:site>alisonwilder.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jennifer Devastatia del Gato -->
+        <pb:title>Jennifer Devastatia del Gato</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jennifer</loc>
+        <pb:published>2024-06-21</pb:published>
+        <lastmod>2024-06-21</lastmod>
+        <pb:content>not a blog, not a blogger — just a refusal of the social media paradigm.</pb:content>
+        <pb:site>devastatia.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jessica Nickelsen -->
+        <pb:title>Jessica Nickelsen</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jessica</loc>
+        <pb:published>2024-06-14</pb:published>
+        <lastmod>2024-06-14</lastmod>
+        <pb:content>several blogs, some books, and the 'real' one at discombobulated.</pb:content>
+        <pb:site>discombobulated.co.nz</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- JF Martin -->
+        <pb:title>JF Martin</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jf</loc>
+        <pb:published>2024-06-07</pb:published>
+        <lastmod>2024-06-07</lastmod>
+        <pb:content>the Numeric Citizen, and a life lived in cyberspace.</pb:content>
+        <pb:site>blog.numericcitizen.me</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Matthew Graybosch -->
+        <pb:title>Matthew Graybosch</pb:title>
+        <loc>https://peopleandblogs.com/interviews/matthew</loc>
+        <pb:published>2024-05-31</pb:published>
+        <lastmod>2024-05-31</lastmod>
+        <pb:content>a place to live online and share his fiction, since 1996.</pb:content>
+        <pb:site>starbreaker.org</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Rebecca Toh -->
+        <pb:title>Rebecca Toh</pb:title>
+        <loc>https://peopleandblogs.com/interviews/rebecca</loc>
+        <pb:published>2024-05-24</pb:published>
+        <lastmod>2024-05-24</lastmod>
+        <pb:content>hand-coding daily Geocities tables since she was thirteen.</pb:content>
+        <pb:site>rebeccatoh.co</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Om Malik -->
+        <pb:title>Om Malik</pb:title>
+        <loc>https://peopleandblogs.com/interviews/om</loc>
+        <pb:published>2024-05-17</pb:published>
+        <lastmod>2024-05-17</lastmod>
+        <pb:content>an early believer that publishing to the network is what matters.</pb:content>
+        <pb:site>om.co</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Riccardo Mori -->
+        <pb:title>Riccardo Mori</pb:title>
+        <loc>https://peopleandblogs.com/interviews/riccardo</loc>
+        <pb:published>2024-05-10</pb:published>
+        <lastmod>2024-05-10</lastmod>
+        <pb:content>from Usenet and LiveJournal to a long life watching Apple.</pb:content>
+        <pb:site>morrick.me</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Cory Dransfeldt -->
+        <pb:title>Cory Dransfeldt</pb:title>
+        <loc>https://peopleandblogs.com/interviews/cory</loc>
+        <pb:published>2024-05-03</pb:published>
+        <lastmod>2024-05-03</lastmod>
+        <pb:content>recovering a decade of posts and a love of the indie web.</pb:content>
+        <pb:site>coryd.dev</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Veronique -->
+        <pb:title>Veronique</pb:title>
+        <loc>https://peopleandblogs.com/interviews/veronique</loc>
+        <pb:published>2024-04-26</pb:published>
+        <lastmod>2024-04-26</lastmod>
+        <pb:content>enchanted by the quiet corners of the web, she made her own.</pb:content>
+        <pb:site>veronique.ink</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Simone Silvestroni -->
+        <pb:title>Simone Silvestroni</pb:title>
+        <loc>https://peopleandblogs.com/interviews/simone</loc>
+        <pb:published>2024-04-19</pb:published>
+        <lastmod>2024-04-19</lastmod>
+        <pb:content>a blog born from grief, and the writing that helped him through.</pb:content>
+        <pb:site>minutestomidnight.co.uk</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Tracy Durnell -->
+        <pb:title>Tracy Durnell</pb:title>
+        <loc>https://peopleandblogs.com/interviews/tracy</loc>
+        <pb:published>2024-04-12</pb:published>
+        <lastmod>2024-04-12</lastmod>
+        <pb:content>a digital garden that makes room for the incomplete.</pb:content>
+        <pb:site>tracydurnell.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Matt Stein -->
+        <pb:title>Matt Stein</pb:title>
+        <loc>https://peopleandblogs.com/interviews/matt</loc>
+        <pb:published>2024-04-05</pb:published>
+        <lastmod>2024-04-05</lastmod>
+        <pb:content>the Matt Stein who got to mattstein.com first.</pb:content>
+        <pb:site>mattstein.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Adrianna Tan -->
+        <pb:title>Adrianna Tan</pb:title>
+        <loc>https://peopleandblogs.com/interviews/adrianna</loc>
+        <pb:published>2024-03-29</pb:published>
+        <lastmod>2024-03-29</lastmod>
+        <pb:content>for the introvert who would always rather write than speak.</pb:content>
+        <pb:site>popagandhi.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Taylor Troesh -->
+        <pb:title>Taylor Troesh</pb:title>
+        <loc>https://peopleandblogs.com/interviews/taylor</loc>
+        <pb:published>2024-03-22</pb:published>
+        <lastmod>2024-03-22</lastmod>
+        <pb:content>digital notebooks online, born from a fudged resume.</pb:content>
+        <pb:site>taylor.town</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Sara Joy -->
+        <pb:title>Sara Joy</pb:title>
+        <loc>https://peopleandblogs.com/interviews/sara</loc>
+        <pb:published>2024-03-15</pb:published>
+        <lastmod>2024-03-15</lastmod>
+        <pb:content>she'll just keep typing — about herself, since 1999.</pb:content>
+        <pb:site>sarajoy.dev</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Brad Barrish -->
+        <pb:title>Brad Barrish</pb:title>
+        <loc>https://peopleandblogs.com/interviews/brad</loc>
+        <pb:published>2024-03-08</pb:published>
+        <lastmod>2024-03-08</lastmod>
+        <pb:content>from a 2001 blog to a music site that found its people.</pb:content>
+        <pb:site>bradbarrish.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Cassidy Williams -->
+        <pb:title>Cassidy Williams</pb:title>
+        <loc>https://peopleandblogs.com/interviews/cassidy</loc>
+        <pb:published>2024-03-01</pb:published>
+        <lastmod>2024-03-01</lastmod>
+        <pb:content>nearly twenty years of writing down everything she learns.</pb:content>
+        <pb:site>blog.cassidoo.co</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Herman Martinus -->
+        <pb:title>Herman Martinus</pb:title>
+        <loc>https://peopleandblogs.com/interviews/herman</loc>
+        <pb:published>2024-02-23</pb:published>
+        <lastmod>2024-02-23</lastmod>
+        <pb:content>a writer who built Bear Blog to keep the words simple.</pb:content>
+        <pb:site>herman.bearblog.dev</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Peter Rukavina -->
+        <pb:title>Peter Rukavina</pb:title>
+        <loc>https://peopleandblogs.com/interviews/peter</loc>
+        <pb:published>2024-02-16</pb:published>
+        <lastmod>2024-02-16</lastmod>
+        <pb:content>catching himself in about-page clichés, and writing his way out.</pb:content>
+        <pb:site>ruk.ca</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Phil Gyford -->
+        <pb:title>Phil Gyford</pb:title>
+        <loc>https://peopleandblogs.com/interviews/phil</loc>
+        <pb:published>2024-02-09</pb:published>
+        <lastmod>2024-02-09</lastmod>
+        <pb:content>a personal site since 1995, and the SXSW trip that made it a blog.</pb:content>
+        <pb:site>gyford.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Winnie Lim -->
+        <pb:title>Winnie Lim</pb:title>
+        <loc>https://peopleandblogs.com/interviews/winnie</loc>
+        <pb:published>2024-02-02</pb:published>
+        <lastmod>2024-02-02</lastmod>
+        <pb:content>from a Geocities page at fifteen to a quietly enduring blog.</pb:content>
+        <pb:site>winnielim.org</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ran Prieur -->
+        <pb:title>Ran Prieur</pb:title>
+        <loc>https://peopleandblogs.com/interviews/ran</loc>
+        <pb:published>2024-01-26</pb:published>
+        <lastmod>2024-01-26</lastmod>
+        <pb:content>from photocopied zines to a column that outlasted them all.</pb:content>
+        <pb:site>ranprieur.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Tom MacWright -->
+        <pb:title>Tom MacWright</pb:title>
+        <loc>https://peopleandblogs.com/interviews/tom</loc>
+        <pb:published>2024-01-19</pb:published>
+        <lastmod>2024-01-19</lastmod>
+        <pb:content>writing online since 2010, in the footsteps of the blogs he loved.</pb:content>
+        <pb:site>macwright.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Rachel Smith -->
+        <pb:title>Rachel Smith</pb:title>
+        <loc>https://peopleandblogs.com/interviews/rachel</loc>
+        <pb:published>2024-01-12</pb:published>
+        <lastmod>2024-01-12</lastmod>
+        <pb:content>the seventh attempt at a blog, and the one that lasted.</pb:content>
+        <pb:site>rachsmith.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Arun Venkatesan -->
+        <pb:title>Arun Venkatesan</pb:title>
+        <loc>https://peopleandblogs.com/interviews/arun</loc>
+        <pb:published>2024-01-05</pb:published>
+        <lastmod>2024-01-05</lastmod>
+        <pb:content>on how every blog could be vastly different, unlike a book.</pb:content>
+        <pb:site>arun.is</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Derek Sivers -->
+        <pb:title>Derek Sivers</pb:title>
+        <loc>https://peopleandblogs.com/interviews/derek</loc>
+        <pb:published>2023-12-29</pb:published>
+        <lastmod>2023-12-29</lastmod>
+        <pb:content>after selling CD Baby, a new place to share his thoughts.</pb:content>
+        <pb:site>sive.rs</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Chris Butler -->
+        <pb:title>Chris Butler</pb:title>
+        <loc>https://peopleandblogs.com/interviews/butler</loc>
+        <pb:published>2023-12-22</pb:published>
+        <lastmod>2023-12-22</lastmod>
+        <pb:content>the lifelong urge to keep a record of some kind.</pb:content>
+        <pb:site>chrbutler.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jamie Thingelstad -->
+        <pb:title>Jamie Thingelstad</pb:title>
+        <loc>https://peopleandblogs.com/interviews/thingelstad</loc>
+        <pb:published>2023-12-15</pb:published>
+        <lastmod>2023-12-15</lastmod>
+        <pb:content>a domain registered in 1999, and a blog that grew into it.</pb:content>
+        <pb:site>thingelstad.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Eli Mellen -->
+        <pb:title>Eli Mellen</pb:title>
+        <loc>https://peopleandblogs.com/interviews/eli</loc>
+        <pb:published>2023-12-08</pb:published>
+        <lastmod>2023-12-08</lastmod>
+        <pb:content>writing online for good and ill, as long as he's been online.</pb:content>
+        <pb:site>eli.li</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Nicolas Magand -->
+        <pb:title>Nicolas Magand</pb:title>
+        <loc>https://peopleandblogs.com/interviews/nicolas</loc>
+        <pb:published>2023-12-01</pb:published>
+        <lastmod>2023-12-01</lastmod>
+        <pb:content>ten years, many platforms, and a switch from French to English.</pb:content>
+        <pb:site>thejollyteapot.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Robin Rendle -->
+        <pb:title>Robin Rendle</pb:title>
+        <loc>https://peopleandblogs.com/interviews/robin</loc>
+        <pb:published>2023-11-24</pb:published>
+        <lastmod>2023-11-24</lastmod>
+        <pb:content>on the liberation of owning the writing, the design, the domain.</pb:content>
+        <pb:site>robinrendle.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Chris Coyier -->
+        <pb:title>Chris Coyier</pb:title>
+        <loc>https://peopleandblogs.com/interviews/chris</loc>
+        <pb:published>2023-11-17</pb:published>
+        <lastmod>2023-11-17</lastmod>
+        <pb:content>the plain obviousness that everyone should have a personal website.</pb:content>
+        <pb:site>chriscoyier.net</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Piper Haywood -->
+        <pb:title>Piper Haywood</pb:title>
+        <loc>https://peopleandblogs.com/interviews/piper</loc>
+        <pb:published>2023-11-10</pb:published>
+        <lastmod>2023-11-10</lastmod>
+        <pb:content>test content for a Tumblr theme that became a decade of recording.</pb:content>
+        <pb:site>piperhaywood.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jamie Crisman -->
+        <pb:title>Jamie Crisman</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jamie</loc>
+        <pb:published>2023-11-03</pb:published>
+        <lastmod>2023-11-03</lastmod>
+        <pb:content>rebuilding the blog from scratch to learn each new language.</pb:content>
+        <pb:site>longest.voyage</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ray Thomas -->
+        <pb:title>Ray Thomas</pb:title>
+        <loc>https://peopleandblogs.com/interviews/ray</loc>
+        <pb:published>2023-10-27</pb:published>
+        <lastmod>2023-10-27</lastmod>
+        <pb:content>a sailor father's photo albums, scanned and given a home online.</pb:content>
+        <pb:site>brisray.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Jim Nielsen -->
+        <pb:title>Jim Nielsen</pb:title>
+        <loc>https://peopleandblogs.com/interviews/jim</loc>
+        <pb:published>2023-10-20</pb:published>
+        <lastmod>2023-10-20</lastmod>
+        <pb:content>from Photoshop shitposts to two decades of web writing.</pb:content>
+        <pb:site>blog.jim-nielsen.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Ana Rodrigues -->
+        <pb:title>Ana Rodrigues</pb:title>
+        <loc>https://peopleandblogs.com/interviews/ana</loc>
+        <pb:published>2023-10-13</pb:published>
+        <lastmod>2023-10-13</lastmod>
+        <pb:content>travel notes that grew into something personal, and why the name changed.</pb:content>
+        <pb:site>ohhelloana.blog</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Andrea Contino -->
+        <pb:title>Andrea Contino</pb:title>
+        <loc>https://peopleandblogs.com/interviews/andrea</loc>
+        <pb:published>2023-10-06</pb:published>
+        <lastmod>2023-10-06</lastmod>
+        <pb:content>from a 2007 FIFA press trip to a blog that stuck.</pb:content>
+        <pb:site>contino.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Toby Shorin -->
+        <pb:title>Toby Shorin</pb:title>
+        <loc>https://peopleandblogs.com/interviews/toby</loc>
+        <pb:published>2023-09-29</pb:published>
+        <lastmod>2023-09-29</lastmod>
+        <pb:content>deepening design discourse from the sub-pixel up.</pb:content>
+        <pb:site>subpixel.space</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Brian Koberlein -->
+        <pb:title>Brian Koberlein</pb:title>
+        <loc>https://peopleandblogs.com/interviews/brian</loc>
+        <pb:published>2023-09-22</pb:published>
+        <lastmod>2023-09-22</lastmod>
+        <pb:content>a scientist's web pages — most lost to entropy, one that stuck.</pb:content>
+        <pb:site>briankoberlein.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Kev Quirk -->
+        <pb:title>Kev Quirk</pb:title>
+        <loc>https://peopleandblogs.com/interviews/kev</loc>
+        <pb:published>2023-09-15</pb:published>
+        <lastmod>2023-09-15</lastmod>
+        <pb:content>longform over hot takes, from one of Fosstodon's founders.</pb:content>
+        <pb:site>kevquirk.com</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Rachel J. Kwon -->
+        <pb:title>Rachel J. Kwon</pb:title>
+        <loc>https://peopleandblogs.com/interviews/kwon</loc>
+        <pb:published>2023-09-08</pb:published>
+        <lastmod>2023-09-08</lastmod>
+        <pb:content>blogging since the early 2000s, dead URLs and teenage cringe left behind.</pb:content>
+        <pb:site>kwon.nyc</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+    <url>
+        <!-- Manton Reece -->
+        <pb:title>Manton Reece</pb:title>
+        <loc>https://peopleandblogs.com/interviews/manton</loc>
+        <pb:published>2023-09-01</pb:published>
+        <lastmod>2023-09-01</lastmod>
+        <pb:content>twenty years of blogging, and the platform he built to keep it going.</pb:content>
+        <pb:site>manton.org</pb:site>
+        <pb:author>Manuel Moreale</pb:author>
+    </url>
+
+</urlset>
