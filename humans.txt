@@ -1,0 +1,16 @@
+# --- HUMANS.TXT - People And Blogs
+
+# -- Team
+
+# Founder: Manuel Moreale: manuelmoreale.com
+# Maintainer: Zachary Kai: zacharykai.net
+
+# -- Site
+
+# Established: 2026
+# Technologies: Static HTML + CSS, Some PHP Scripts
+# Tools: VSCodium, Vultur
+
+# -- With Thanks
+
+# [Thanks placeholder]
