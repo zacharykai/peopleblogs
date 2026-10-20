@@ -197,6 +197,22 @@ blockquote {
     font-style: italic;
 }
 
+.interview-img,
+.interview-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.interview-img {
+    margin: 1.5rem 0;
+}
+
+.interview-img img {
+    border: 2px solid var(--card-border);
+    box-shadow: 5px 5px 0 var(--orange);
+}
+
 code {
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
     font-size: 0.9em;
