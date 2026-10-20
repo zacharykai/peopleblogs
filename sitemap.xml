@@ -1,6 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:pb="https://peopleandblogs.com/sitemap-ext">
 
+    <!-- PAGES -->
+
+    <url>
+        <!-- Home -->
+        <pb:title>Home</pb:title>
+        <loc>https://peopleandblogs.com/</loc>
+        <pb:published>2026-10-21</pb:published>
+        <lastmod>2026-10-21</lastmod>
+        <pb:content>[Home blurb placeholder]</pb:content>
+    </url>
+
+    <url>
+        <!-- About -->
+        <pb:title>About</pb:title>
+        <loc>https://peopleandblogs.com/about</loc>
+        <pb:published>2026-10-21</pb:published>
+        <lastmod>2026-10-21</lastmod>
+        <pb:content>[About blurb placeholder]</pb:content>
+    </url>
+
+    <url>
+        <!-- Participate -->
+        <pb:title>Participate</pb:title>
+        <loc>https://peopleandblogs.com/participate</loc>
+        <pb:published>2026-10-21</pb:published>
+        <lastmod>2026-10-21</lastmod>
+        <pb:content>[Participate blurb placeholder]</pb:content>
+    </url>
+
+    <url>
+        <!-- FAQs -->
+        <pb:title>FAQs</pb:title>
+        <loc>https://peopleandblogs.com/faqs</loc>
+        <pb:published>2026-10-21</pb:published>
+        <lastmod>2026-10-21</lastmod>
+        <pb:content>[FAQs blurb placeholder]</pb:content>
+    </url>
+
+    <url>
+        <!-- Supporters -->
+        <pb:title>Supporters</pb:title>
+        <loc>https://peopleandblogs.com/supporters</loc>
+        <pb:published>2026-10-21</pb:published>
+        <lastmod>2026-10-21</lastmod>
+        <pb:content>[Supporters blurb placeholder]</pb:content>
+    </url>
+
+    <url>
+        <!-- Interviews -->
+        <pb:title>Interviews</pb:title>
+        <loc>https://peopleandblogs.com/interviews</loc>
+        <pb:published>2026-10-21</pb:published>
+        <lastmod>2026-10-21</lastmod>
+        <pb:content>[Interviews blurb placeholder]</pb:content>
+    </url>
+
+    <url>
+        <!-- Sitemap -->
+        <pb:title>Sitemap</pb:title>
+        <loc>https://peopleandblogs.com/sitemap</loc>
+        <pb:published>2026-10-21</pb:published>
+        <lastmod>2026-10-21</lastmod>
+        <pb:content>[Sitemap blurb placeholder]</pb:content>
+    </url>
+
     <!-- INTERVIEWS -->
 
     <url>
