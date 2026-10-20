@@ -9,7 +9,7 @@
 
 # Established: 2026
 # Technologies: Static HTML + CSS, Some PHP Scripts
-# Tools: VSCodium, Vultur
+# Tools: VSCodium, Vultr
 
 # -- With Thanks
 
