@@ -238,8 +238,8 @@ code {
     transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.card:hover,
-.card:focus-visible {
+a.card:hover,
+a.card:focus-visible {
     color: inherit;
     transform: translate(-2px, -2px);
     box-shadow: 5px 5px 0 var(--orange);
