@@ -6,7 +6,7 @@
  *
  * Reads every Sitemap Entry in sitemap.xml (the source of truth) and
  * regenerates the derived pages and feed:
- *   - interviews/index.html   all Interviews, newest first, as a grid
+ *   - interviews/index.html   all Interviews, grouped by year, newest first
  *   - index.html              the latest Interviews, between markers
  *   - sitemap.html            every page and Interview
  *   - assets/rss.xml          the latest 25 Interviews, full text
@@ -124,10 +124,28 @@ function interview_cards(array $interviews, string $indent): string {
     return $cards;
 }
 
-function bake_interviews_index(string $site_dir, array $interviews): void {
-    $count   = count($interviews);
-    $updated = newest_date($interviews);
-    $cards   = interview_cards($interviews, '                    ');
+function bake_interviews_index(string $site_dir, array $entries): void {
+    $interviews = $entries['interviews'];
+    $count      = count($interviews);
+
+    // The page's own Sitemap Entry keeps its published date stable; the
+    // last-modified date follows the newest Interview.
+    $self      = array_values(array_filter($entries['pages'], fn($p) => $p['path'] === '/interviews'));
+    $published = $self[0]['published'] ?? newest_date($interviews);
+    $updated   = max($self[0]['updated'] ?? '', newest_date($interviews));
+
+    $by_year = [];
+    foreach ($interviews as $i) {
+        $by_year[substr($i['published'], 0, 4)][] = $i;
+    }
+    krsort($by_year);
+
+    $groups = '';
+    foreach ($by_year as $year => $group) {
+        $cards   = interview_cards($group, '                    ');
+        $groups .= "\n                <h2>$year</h2>\n"
+                 . "                <div class=\"cards\">\n$cards                </div>\n";
+    }
 
     $content = <<<HTML
             <!-- Page Header -->
@@ -143,17 +161,14 @@ function bake_interviews_index(string $site_dir, array $interviews): void {
 
                 <p>All $count interviews are listed below, newest first. Pick a name and wander in.</p>
 
-                <!-- Interview List -->
-                <div class="cards">
-$cards                </div>
-
+                <!-- Interview List -->$groups
             </section>
 HTML;
 
     $page = render_page($site_dir, [
         'SLUG'        => 'interviews',
         'TITLE'       => 'Interviews',
-        'PUBLISHED'   => '2026-10-21',
+        'PUBLISHED'   => $published,
         'UPDATED'     => $updated,
         'DESCRIPTION' => "All $count People And Blogs interviews, newest first.",
         'CONTENT'     => $content,
@@ -352,7 +367,7 @@ $site_url = 'https://peopleandblogs.com/';
 $entries = load_entries($site_dir, $site_url);
 
 log_msg('RUN  bake-interviews-index');
-bake_interviews_index($site_dir, $entries['interviews']);
+bake_interviews_index($site_dir, $entries);
 
 log_msg('RUN  bake-homepage');
 bake_homepage($site_dir, $entries['interviews']);
