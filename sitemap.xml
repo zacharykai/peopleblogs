@@ -93,6 +93,15 @@
         <pb:content>how the site is built for access, and how to report a problem.</pb:content>
     </url>
 
+    <url>
+        <!-- Credits -->
+        <pb:title>Credits</pb:title>
+        <loc>https://peopleandblogs.com/credits</loc>
+        <pb:published>2026-11-24</pb:published>
+        <lastmod>2026-11-24</lastmod>
+        <pb:content>the people behind the series, and the license for the RSS icon.</pb:content>
+    </url>
+
     <!-- INTERVIEWS -->
 
     <url>
