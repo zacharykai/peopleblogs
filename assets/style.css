@@ -347,15 +347,24 @@ li::marker {
     font-size: 0.95rem;
 }
 
+.site-footer p:first-child {
+    text-wrap: balance;
+}
+
+/* The icon and its label sit on one line, with the underline on the text only. */
+.site-footer a:has(.icon) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
 /* ---- Icons ---- */
 
 /* Inline SVG icons (Phosphor). Decorative, so they follow the link's currentColor. */
 .icon {
     width: 1em;
     height: 1em;
-    vertical-align: -0.125em;
     fill: currentColor;
-    margin-right: 0.25rem;
 }
 
 /* ---- Motion ---- */
