@@ -307,6 +307,17 @@ a.card:focus-visible {
     font-size: 0.95rem;
 }
 
+/* ---- Icons ---- */
+
+/* Inline SVG icons (Phosphor). Decorative, so they follow the link's currentColor. */
+.icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    margin-right: 0.25rem;
+}
+
 /* ---- Motion ---- */
 
 @media (prefers-reduced-motion: reduce) {
