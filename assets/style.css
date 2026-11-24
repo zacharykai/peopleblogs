@@ -216,6 +216,7 @@ blockquote {
 code {
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
     font-size: 0.9em;
+    overflow-wrap: anywhere;
 }
 
 /* ---- Interview Cards ---- */

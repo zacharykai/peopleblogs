@@ -66,6 +66,15 @@
         <pb:content>every page and interview on the site.</pb:content>
     </url>
 
+    <url>
+        <!-- URL History -->
+        <pb:title>URL History</pb:title>
+        <loc>https://peopleandblogs.com/url-history</loc>
+        <pb:published>2026-11-24</pb:published>
+        <lastmod>2026-11-24</lastmod>
+        <pb:content>where links used to point and what changed.</pb:content>
+    </url>
+
     <!-- INTERVIEWS -->
 
     <url>
