@@ -270,6 +270,12 @@ function interview_content(string $file, string $site_url): array {
     }
     $node = $section->item(0);
 
+    // The contents block is for the page itself; the feed carries the text only.
+    $tocs = $xpath->query('.//details[contains(concat(" ", normalize-space(@class), " "), " toc ")]', $node);
+    foreach (iterator_to_array($tocs) as $toc) {
+        $toc->parentNode->removeChild($toc);
+    }
+
     // Feed readers need absolute links and image sources.
     $base = rtrim($site_url, '/');
     foreach ($xpath->query('.//*[@href or @src or @srcset]', $node) as $el) {

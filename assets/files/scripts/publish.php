@@ -37,6 +37,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/smartquotes.php';
+require __DIR__ . '/toc.php';
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -606,7 +607,8 @@ if ($errors) {
 
 // Curly quotes in the rendered text nodes (smartquotes.php); tags, attributes and code are untouched.
 $introHtml = smart_quotes_html($introHtml);
-$bodyHtml = smart_quotes_html($bodyHtml);
+// Every question gets an id, and a native <details> contents block goes above the interview (toc.php).
+$bodyHtml = smart_quotes_html(add_toc($bodyHtml));
 
 $interviewHtml = strtr(file_get_contents(__DIR__ . '/templates/interview.html'), [
     '{{SLUG}}' => $slug,
