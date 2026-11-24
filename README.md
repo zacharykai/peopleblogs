@@ -59,7 +59,7 @@ Each script documents its options at the top of the file. `publish.php`, `ship.p
 
 The script commits, pushes and deploys for you.
 
-## Licence And Copyright
+## License And Copyright
 
 The code, the stylesheet, the templates and the text written by the maintainer are in the public domain. See [LICENSE](LICENSE).
 

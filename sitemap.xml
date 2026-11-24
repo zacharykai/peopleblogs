@@ -81,7 +81,7 @@
         <loc>https://peopleandblogs.com/privacy</loc>
         <pb:published>2026-11-24</pb:published>
         <lastmod>2026-11-24</lastmod>
-        <pb:content>what the site collects (nothing) and how email is handled.</pb:content>
+        <pb:content>what the site does and doesn't collect.</pb:content>
     </url>
 
     <url>
@@ -90,7 +90,7 @@
         <loc>https://peopleandblogs.com/accessibility</loc>
         <pb:published>2026-11-24</pb:published>
         <lastmod>2026-11-24</lastmod>
-        <pb:content>how the site is built for access, and how to report a problem.</pb:content>
+        <pb:content>how I try to keep the site usable.</pb:content>
     </url>
 
     <url>
