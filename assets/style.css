@@ -159,13 +159,19 @@ h3 {
     margin: 0.25rem 0 1rem;
 }
 
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1.25rem;
+}
+
 .site-header nav a {
     font-variant: small-caps;
     letter-spacing: 0.06em;
     color: var(--band-text);
     text-decoration: none;
     border-bottom: 2px solid transparent;
-    margin: 0 0.5rem;
 }
 
 /* "RSS" is already capitals, so small-caps leaves it full size; all-small-caps shrinks it to match the other links. */
