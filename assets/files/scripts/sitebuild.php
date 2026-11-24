@@ -273,7 +273,23 @@ function interview_content(string $file, string $site_url): array {
     // The contents block is for the page itself; the feed carries the text only.
     $tocs = $xpath->query('.//details[contains(concat(" ", normalize-space(@class), " "), " toc ")]', $node);
     foreach (iterator_to_array($tocs) as $toc) {
-        $toc->parentNode->removeChild($toc);
+        $parent = $toc->parentNode;
+        // Take the "Contents" comment above it, and the blank line after it, too.
+        $prev = $toc->previousSibling;
+        while ($prev && $prev->nodeType === XML_TEXT_NODE && trim($prev->textContent) === '') {
+            $prev = $prev->previousSibling;
+        }
+        if ($prev && $prev->nodeType === XML_COMMENT_NODE && trim($prev->textContent) === 'Contents') {
+            while ($prev->nextSibling !== $toc) {
+                $parent->removeChild($prev->nextSibling);
+            }
+            $parent->removeChild($prev);
+        }
+        $next = $toc->nextSibling;
+        if ($next && $next->nodeType === XML_TEXT_NODE && trim($next->textContent) === '') {
+            $parent->removeChild($next);
+        }
+        $parent->removeChild($toc);
     }
 
     // Feed readers need absolute links and image sources.
