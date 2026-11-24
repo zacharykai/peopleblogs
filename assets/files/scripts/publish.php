@@ -356,6 +356,7 @@ function resolve_image(string $name): ?string {
 
 function image_html(string $src, string $alt, int $lineNo): string {
     global $images, $slug, $errors;
+    $size = '';
     if (trim($alt) === '') {
         $errors[] = "Line $lineNo: image '$src' has no alt text. Write it as ![[$src|description]] or ![description]($src).";
     }
@@ -368,9 +369,13 @@ function image_html(string $src, string $alt, int $lineNo): string {
             $dest = "assets/imgs/interviews/$slug/$file";
             $images[$dest] = $source;
             $src = "/$dest";
+            $dims = @getimagesize($source);
+            if ($dims !== false) {
+                $size = ' width="' . $dims[0] . '" height="' . $dims[1] . '"';
+            }
         }
     }
-    return '<picture class="interview-img"><img src="' . esc_attr($src) . '" alt="' . esc_attr($alt) . '" loading="lazy"></picture>';
+    return '<picture class="interview-img"><img src="' . esc_attr($src) . '"' . $size . ' alt="' . esc_attr($alt) . '" loading="lazy"></picture>';
 }
 
 function link_html(string $url, string $textHtml): string {
