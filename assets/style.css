@@ -11,7 +11,8 @@
     --text: #1b2a41;
     --muted: #5a6578;
     --accent: #1f4e8c;
-    --orange: #e2711d;
+    --orange: #ab5516;
+    --orange-band: #e2711d;
     --band-bg: #1b3a63;
     --band-text: #f8f1e3;
     --card-bg: #fffaf0;
@@ -26,6 +27,7 @@
         --muted: #a3adbd;
         --accent: #8db8f2;
         --orange: #f39a4f;
+        --orange-band: #f39a4f;
         --band-bg: #0b2340;
         --band-text: #f3ead9;
         --card-bg: #18243a;
@@ -125,6 +127,7 @@ h3 {
 /* ---- Site Header ---- */
 
 .site-header {
+    --orange: var(--orange-band);
     background-color: var(--band-bg);
     /* Halftone: orange dots on the band, fading out towards the bottom */
     background-image:
