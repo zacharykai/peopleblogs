@@ -277,15 +277,17 @@ a.card:focus-visible {
 
 /* ---- Table Of Contents ---- */
 
-/* A native <details>: opens and closes with no script. Focus uses the global :focus-visible outline. */
-.toc {
+/* .toc is the contents list; .fold is any other disclosure box. A native <details>: opens and closes with no script. Focus uses the global :focus-visible outline. */
+.toc,
+.fold {
     background: var(--card-bg);
     border: 2px solid var(--card-border);
     padding: 0.5rem 1rem;
     margin: 1.5rem 0;
 }
 
-.toc summary {
+.toc summary,
+.fold summary {
     cursor: pointer;
     font-variant: small-caps;
     letter-spacing: 0.06em;
@@ -296,11 +298,13 @@ a.card:focus-visible {
     padding-left: 1.5rem;
 }
 
-.toc pre {
+.fold pre {
     margin: 0.75rem 0 0.25rem;
-    font: inherit;
-    font-size: 0.9rem;
-    overflow-x: auto;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* ---- Site Footer ---- */
