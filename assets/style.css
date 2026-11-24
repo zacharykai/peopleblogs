@@ -309,6 +309,10 @@ a.card:focus-visible {
     padding-left: 1.5rem;
 }
 
+.toc li {
+    line-height: 1.35;
+}
+
 .fold pre {
     margin: 0.75rem 0 0.25rem;
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
@@ -316,6 +320,20 @@ a.card:focus-visible {
     line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+/* ---- Lists ---- */
+
+/* Orange markers everywhere, including inside interviews. */
+li::marker {
+    color: var(--orange);
+}
+
+/* Spacing for the lists on the site's own pages and the contents lists; lists inside interviews keep their own. */
+.e-content > ul li + li,
+.e-content > ol li + li,
+.toc li + li {
+    margin-top: 0.4rem;
 }
 
 /* ---- Site Footer ---- */
