@@ -275,6 +275,27 @@ a.card:focus-visible {
     }
 }
 
+/* ---- Table Of Contents ---- */
+
+/* A native <details>: opens and closes with no script. Focus uses the global :focus-visible outline. */
+.toc {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    padding: 0.5rem 1rem;
+    margin: 1.5rem 0;
+}
+
+.toc summary {
+    cursor: pointer;
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+}
+
+.toc ol {
+    margin: 0.5rem 0 0.25rem;
+    padding-left: 1.5rem;
+}
+
 /* ---- Site Footer ---- */
 
 .site-footer {
