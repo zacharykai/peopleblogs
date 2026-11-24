@@ -109,14 +109,18 @@ function human_date(string $ymd): string {
     return date('j M Y', strtotime($ymd));
 }
 
-/** Title case: capitalise the first letter of every space-separated word, in text only (not inside tags). */
+/** Title case: capitalise the first letter of every space-separated word, in text only (not inside tags or entities). */
 function title_case(string $html): string {
-    $parts = preg_split('/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $parts = preg_split('/(<[^>]*>|&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
     foreach ($parts as $i => $part) {
-        if ($part === '' || $part[0] === '<') {
+        if ($part === '' || $part[0] === '<' || $part[0] === '&') {
             continue;
         }
-        $parts[$i] = preg_replace_callback('/(^|\s)([^\sA-Za-z0-9]*)([a-z])/', fn($m) => $m[1] . $m[2] . strtoupper($m[3]), $part);
+        // After an entity inside a word (don&#39;t) only a space starts a new word;
+        // after one that opens a word (&quot;hi) the text still starts one.
+        $afterEntity = $i > 1 && ($parts[$i - 1][0] ?? '') === '&' && preg_match('/\S$/', $parts[$i - 2]) === 1;
+        $start = $afterEntity ? '(\s)' : '(^|\s)';
+        $parts[$i] = preg_replace_callback('/' . $start . '([^\sA-Za-z0-9]*)([a-z])/', fn($m) => $m[1] . $m[2] . strtoupper($m[3]), $part);
     }
     return implode('', $parts);
 }
