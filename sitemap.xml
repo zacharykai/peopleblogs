@@ -75,6 +75,24 @@
         <pb:content>where links used to point and what changed.</pb:content>
     </url>
 
+    <url>
+        <!-- Privacy -->
+        <pb:title>Privacy</pb:title>
+        <loc>https://peopleandblogs.com/privacy</loc>
+        <pb:published>2026-11-24</pb:published>
+        <lastmod>2026-11-24</lastmod>
+        <pb:content>what the site collects (nothing) and how email is handled.</pb:content>
+    </url>
+
+    <url>
+        <!-- Accessibility -->
+        <pb:title>Accessibility</pb:title>
+        <loc>https://peopleandblogs.com/accessibility</loc>
+        <pb:published>2026-11-24</pb:published>
+        <lastmod>2026-11-24</lastmod>
+        <pb:content>how the site is built for access, and how to report a problem.</pb:content>
+    </url>
+
     <!-- INTERVIEWS -->
 
     <url>
