@@ -19,6 +19,8 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
+require __DIR__ . '/smartquotes.php';
+
 // Helpers
 
 function log_msg(string $msg): void {
@@ -27,6 +29,11 @@ function log_msg(string $msg): void {
 
 function esc(string $text): string {
     return htmlspecialchars($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+// Body text gets curly quotes (see smartquotes.php); attributes stay as they are.
+function esc_text(string $text): string {
+    return esc(smart_quotes($text));
 }
 
 function display_date(string $date): string {
@@ -116,7 +123,7 @@ function interview_cards(array $interviews, string $indent): string {
     $cards = '';
     foreach ($interviews as $i) {
         $cards .= $indent . '<a href="' . esc($i['path']) . '" class="card">'
-                . '<span class="card-name">' . esc($i['title']) . '</span>'
+                . '<span class="card-name">' . esc_text($i['title']) . '</span>'
                 . '<span class="card-site">' . esc($i['site']) . '</span>'
                 . '<time class="card-date" datetime="' . esc($i['published']) . '">' . display_date($i['published']) . '</time>'
                 . "</a>\n";
@@ -192,8 +199,8 @@ function bake_sitemap(string $site_dir, array $entries): void {
 
     $pages = '';
     foreach ($entries['pages'] as $p) {
-        $pages .= '                    <li><a href="' . esc($p['path']) . '">' . esc($p['title']) . '</a>'
-                . ($p['blurb'] !== '' ? ': ' . esc($p['blurb']) : '') . "</li>\n";
+        $pages .= '                    <li><a href="' . esc($p['path']) . '">' . esc_text($p['title']) . '</a>'
+                . ($p['blurb'] !== '' ? ': ' . esc_text($p['blurb']) : '') . "</li>\n";
     }
     $pages_section = $pages === '' ? '' : <<<HTML
 
@@ -205,9 +212,9 @@ HTML;
 
     $items = '';
     foreach ($interviews as $i) {
-        $items .= '                    <li><a href="' . esc($i['path']) . '">' . esc($i['title']) . '</a>'
+        $items .= '                    <li><a href="' . esc($i['path']) . '">' . esc_text($i['title']) . '</a>'
                 . ' (<time datetime="' . esc($i['published']) . '">' . display_date($i['published']) . '</time>): '
-                . esc($i['blurb']) . "</li>\n";
+                . esc_text($i['blurb']) . "</li>\n";
     }
 
     $content = <<<HTML

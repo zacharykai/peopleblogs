@@ -36,6 +36,8 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/smartquotes.php';
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
@@ -602,9 +604,14 @@ if ($errors) {
     fail("The Draft needs fixing first:\n  - " . implode("\n  - ", array_unique($errors)));
 }
 
+// Curly quotes in the rendered text nodes (smartquotes.php); tags, attributes and code are untouched.
+$introHtml = smart_quotes_html($introHtml);
+$bodyHtml = smart_quotes_html($bodyHtml);
+
 $interviewHtml = strtr(file_get_contents(__DIR__ . '/templates/interview.html'), [
     '{{SLUG}}' => $slug,
     '{{NAME}}' => esc($title),
+    '{{NAME_BODY}}' => esc(smart_quotes($title)),
     '{{DESCRIPTION}}' => esc_attr($description),
     '{{PUBLISHED}}' => $published,
     '{{UPDATED}}' => $updated,
