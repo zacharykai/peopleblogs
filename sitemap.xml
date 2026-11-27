@@ -105,6 +105,17 @@
     <!-- INTERVIEWS -->
 
     <url>
+        <!-- Mike -->
+        <pb:title>Mike</pb:title>
+        <loc>https://peopleandblogs.com/interviews/mike</loc>
+        <pb:published>2026-11-27</pb:published>
+        <lastmod>2026-11-27</lastmod>
+        <pb:content>a $1 domain, an IndieWeb rebirth, and a blog that costs more than it earns.</pb:content>
+        <pb:site>shellsharks.com</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
         <!-- Juhis -->
         <pb:title>Juhis</pb:title>
         <loc>https://peopleandblogs.com/interviews/juhis</loc>
