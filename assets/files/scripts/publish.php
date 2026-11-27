@@ -16,6 +16,8 @@
  *   --no-deploy    Commit and push, but don't upload to the server.
  *   --queue        Schedule it even if Note Published is today or unset, so the
  *                  server's cron releases it (see release.php).
+ *   --yes          Answer yes to every prompt, so it runs without a terminal
+ *                  (cron, scripts, agents).
  *   --now=DATE     Pretend today is DATE (YYYY-MM-DD), to test.
  *   -m "message"   Use this commit message instead of the generated one.
  *
@@ -87,8 +89,13 @@ function fail(string $msg): never {
 }
 
 function ask(string $question): bool {
+    global $opts;
+    if ($opts['yes']) {
+        say("$question yes (--yes)");
+        return true;
+    }
     if (!stream_isatty(STDIN)) {
-        return false;
+        fail("$question needs an answer, but there's no terminal. Run it again with --yes to answer yes.");
     }
     $answer = readline($question . ' [y/N] ');
     return is_string($answer) && in_array(strtolower(trim($answer)), ['y', 'yes'], true);
@@ -135,7 +142,7 @@ function title_case(string $html): string {
 
 // Arguments
 
-$opts = ['dry-run' => false, 'no-preview' => false, 'no-deploy' => false, 'queue' => false, 'message' => null, 'now' => null];
+$opts = ['dry-run' => false, 'no-preview' => false, 'no-deploy' => false, 'queue' => false, 'yes' => false, 'message' => null, 'now' => null];
 $draftArg = null;
 for ($i = 1; $i < count($argv); $i++) {
     $arg = $argv[$i];
@@ -143,7 +150,7 @@ for ($i = 1; $i < count($argv); $i++) {
         $opts['message'] = $argv[++$i] ?? fail('-m needs a message.');
     } elseif (str_starts_with($arg, '--now=')) {
         $opts['now'] = substr($arg, strlen('--now='));
-    } elseif (in_array(ltrim($arg, '-'), ['dry-run', 'no-preview', 'no-deploy', 'queue'], true) && str_starts_with($arg, '--')) {
+    } elseif (in_array(ltrim($arg, '-'), ['dry-run', 'no-preview', 'no-deploy', 'queue', 'yes'], true) && str_starts_with($arg, '--')) {
         $opts[ltrim($arg, '-')] = true;
     } elseif (str_starts_with($arg, '-')) {
         fail("Unknown option: $arg");
@@ -152,7 +159,7 @@ for ($i = 1; $i < count($argv); $i++) {
     }
 }
 if ($draftArg === null) {
-    fail('No Draft given. Usage: publish path/to/draft.md [--dry-run] [--no-preview] [--no-deploy] [--queue] [--now=DATE] [-m "message"]');
+    fail('No Draft given. Usage: publish path/to/draft.md [--dry-run] [--no-preview] [--no-deploy] [--queue] [--yes] [--now=DATE] [-m "message"]');
 }
 $today = site_today($opts['now']);
 
