@@ -47,6 +47,8 @@ All scripts run from the repo root with `php assets/files/scripts/<name>.php`.
 | `publish.php` | Turns a Markdown draft into an interview page, records it in `sitemap.xml`, runs the build, commits and ships. |
 | `ship.php` | Pushes `main` to every remote, then uploads every file changed since the last deploy. |
 | `deploy.php` | Uploads named files, or a manifest of files, over SFTP. |
+| `release.php` | Publishes scheduled interviews whose date has come. Runs from cron on the server. |
+| `server-install.php` | Uploads the release tooling to the server and prints the crontab line. |
 | `preview-router.php` | Router for the local preview server. |
 
 Each script documents its options at the top of the file. `publish.php`, `ship.php` and `deploy.php` all accept `--dry-run`, which shows what would happen and changes nothing.
@@ -58,6 +60,22 @@ Each script documents its options at the top of the file. `publish.php`, `ship.p
 3. Run it for real, check the local preview, and confirm the prompt.
 
 The script commits, pushes and deploys for you.
+
+## Scheduling
+
+Set `Note Published` in the draft to a date after today and run `publish.php` as usual. Nothing is published. The script renders the interview, writes it as a bundle in `scheduled/<date>-<slug>/` (gitignored) and uploads that to `DEPLOY_QUEUE_BASE`, a folder on the server outside the docroot. The draft gets `Note Status: Scheduled`. Add `--queue` to schedule a post for today and let the server release it. Run it again to replace the bundle; if the date changed, the old bundle goes.
+
+On the date, `release.php` moves the interview and its images into the site, adds its entry to `sitemap.xml`, deletes the bundle and runs the build once. It does nothing when nothing is due. Only one interview goes out per day (so each RSS email carries one): it releases the oldest due bundle, leaves the rest queued, and restamps a delayed one to the day it actually goes live. `publish.php` and `ship.php` run the same release locally first and commit it ("post: the interview with ..."), so the next ship never puts older pages over a release.
+
+To cancel, delete `scheduled/<date>-<slug>/` and the remote copy with `php assets/files/scripts/deploy.php --queue --queue-replace=<slug>`.
+
+One-time server setup: `php assets/files/scripts/server-install.php` uploads `release.php` and its helpers (no git or composer needed there) and prints the crontab line to add by hand. Use `--dry-run` to see it first:
+
+```
+7 * * * * php <bin>/release.php --root=<docroot> --queue=<queue> >> <log> 2>&1
+```
+
+Every script that checks the date takes `--now=YYYY-MM-DD` to pretend it is another day.
 
 ## License And Copyright
 

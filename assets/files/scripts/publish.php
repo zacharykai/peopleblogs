@@ -14,6 +14,9 @@
  *   --dry-run      Check the Draft and show what would happen; change nothing.
  *   --no-preview   Skip the local preview before the publish prompt.
  *   --no-deploy    Commit and push, but don't upload to the server.
+ *   --queue        Schedule it even if Note Published is today or unset, so the
+ *                  server's cron releases it (see release.php).
+ *   --now=DATE     Pretend today is DATE (YYYY-MM-DD), to test.
  *   -m "message"   Use this commit message instead of the generated one.
  *
  * Drafts live in the vault's work/people-blogs-drafts/ folder, and nowhere else.
@@ -24,9 +27,19 @@
  *   Note Description  required, one sentence
  *   Note Site         required, the blog's address as shown on its card, e.g. "alien.c64sets.com"
  *   Note Blurb        optional sitemap line (defaults to the Description)
- *   Note Published    optional, to backdate a new Interview
+ *   Note Published    optional, to backdate a new Interview, or, if it's a date
+ *                     after today, to schedule it (see below)
  * Written back after publishing: Note Status, Note Type, Note Published,
  * Note Updated, Note URL.
+ *
+ * Scheduling: a new Interview whose Note Published is after today (or any new
+ * one with --queue) is rendered as usual but not published. It is written as a
+ * bundle in scheduled/<date>-<slug>/ (gitignored) and uploaded to
+ * DEPLOY_QUEUE_BASE on the server; nothing in the site changes and nothing is
+ * committed. The draft gets Note Status "Scheduled" (and Note URL). Running it
+ * again replaces the bundle, and drops one for another date. The server's cron
+ * runs release.php to publish it on its date; ship.php and publish.php also
+ * release anything due locally first, and commit it.
  *
  * Draft body: the text before the first heading finishes the intro, after the
  * series line ("This conversation is with Rusty. Do go visit his blog and say
@@ -36,6 +49,7 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/release-lib.php';
 require __DIR__ . '/smartquotes.php';
 require __DIR__ . '/toc.php';
 
@@ -44,7 +58,6 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
-const SITE_URL = 'https://peopleandblogs.com';
 const BRANCH = 'main';
 const DRAFTS_FOLDER = 'work/people-blogs-drafts';
 const SNAPSHOT_EXTENSIONS = ['html', 'xml'];
@@ -58,11 +71,6 @@ const INTRO_START = '<a href="/about">People And Blogs</a> is a series founded b
     . '<a href="https://manuelmoreale.com/" rel="noopener">Manuel Moreale</a>, run by '
     . '<a href="https://zacharykai.net/" rel="noopener">Zachary Kai</a>, featuring the people behind '
     . 'personal blogs and the stories of their corners of the web.';
-
-// PHP's own ini may say UTC; publish dates should be the machine's local day.
-if (preg_match('#zoneinfo/(.+)$#', (string) @readlink('/etc/localtime'), $m)) {
-    date_default_timezone_set($m[1]);
-}
 
 $siteDir = dirname(__DIR__, 3);
 $errors = [];
@@ -127,13 +135,15 @@ function title_case(string $html): string {
 
 // Arguments
 
-$opts = ['dry-run' => false, 'no-preview' => false, 'no-deploy' => false, 'message' => null];
+$opts = ['dry-run' => false, 'no-preview' => false, 'no-deploy' => false, 'queue' => false, 'message' => null, 'now' => null];
 $draftArg = null;
 for ($i = 1; $i < count($argv); $i++) {
     $arg = $argv[$i];
     if ($arg === '-m') {
         $opts['message'] = $argv[++$i] ?? fail('-m needs a message.');
-    } elseif (in_array(ltrim($arg, '-'), ['dry-run', 'no-preview', 'no-deploy'], true) && str_starts_with($arg, '--')) {
+    } elseif (str_starts_with($arg, '--now=')) {
+        $opts['now'] = substr($arg, strlen('--now='));
+    } elseif (in_array(ltrim($arg, '-'), ['dry-run', 'no-preview', 'no-deploy', 'queue'], true) && str_starts_with($arg, '--')) {
         $opts[ltrim($arg, '-')] = true;
     } elseif (str_starts_with($arg, '-')) {
         fail("Unknown option: $arg");
@@ -142,8 +152,9 @@ for ($i = 1; $i < count($argv); $i++) {
     }
 }
 if ($draftArg === null) {
-    fail('No Draft given. Usage: publish path/to/draft.md [--dry-run] [--no-preview] [--no-deploy] [-m "message"]');
+    fail('No Draft given. Usage: publish path/to/draft.md [--dry-run] [--no-preview] [--no-deploy] [--queue] [--now=DATE] [-m "message"]');
 }
+$today = site_today($opts['now']);
 
 // Only the Drafts folder: refuse before reading anything
 
@@ -170,6 +181,19 @@ function find_vault_root(string $dir): ?string {
 $vaultRoot = find_vault_root(dirname($draftPath));
 if ($vaultRoot === null || dirname($draftPath) !== $vaultRoot . '/' . DRAFTS_FOLDER) {
     fail('Interview Drafts must sit directly in the vault\'s ' . DRAFTS_FOLDER . '/ folder. Publish reads nothing from anywhere else.');
+}
+
+// Scheduled Interviews that have come due go out first (and are committed), so
+// this publish builds on what the server's cron has already released.
+
+if ($opts['dry-run']) {
+    release_due($siteDir, $siteDir . '/scheduled', $today, true);
+} else {
+    exec('git -C ' . escapeshellarg($siteDir) . ' rev-parse --abbrev-ref HEAD 2>&1', $headOut);
+    if (is_dir($siteDir . '/scheduled') && list_bundles($siteDir . '/scheduled') && trim($headOut[0] ?? '') !== BRANCH) {
+        fail('The site repo is not on ' . BRANCH . '. Switch to ' . BRANCH . ' before publishing.');
+    }
+    release_and_commit($siteDir, $today, false);
 }
 
 // Frontmatter
@@ -284,40 +308,10 @@ $sitemapPath = $siteDir . '/sitemap.xml';
 $sitemap = file_get_contents($sitemapPath);
 $interviewUrl = SITE_URL . '/interviews/' . $slug;
 
-/** Returns [start, length] of the <url> block for $url in the sitemap, or null. */
-function find_entry(string $xml, string $url): ?array {
-    $loc = strpos($xml, '<loc>' . $url . '</loc>');
-    if ($loc === false) {
-        return null;
-    }
-    $start = strrpos(substr($xml, 0, $loc), '    <url>');
-    $end = strpos($xml, "    </url>\n", $loc);
-    if ($start === false || $end === false) {
-        return null;
-    }
-    return [$start, $end + strlen("    </url>\n") - $start];
-}
-
-function sitemap_entry(string $title, string $url, string $published, string $lastmod, string $blurb, string $site, string $author): string {
-    $x = fn($s) => htmlspecialchars($s, ENT_XML1 | ENT_NOQUOTES, 'UTF-8');
-    $comment = str_replace('--', '–', $title);
-    return "    <url>\n"
-        . "        <!-- $comment -->\n"
-        . "        <pb:title>{$x($title)}</pb:title>\n"
-        . "        <loc>$url</loc>\n"
-        . "        <pb:published>$published</pb:published>\n"
-        . "        <lastmod>$lastmod</lastmod>\n"
-        . "        <pb:content>{$x($blurb)}</pb:content>\n"
-        . "        <pb:site>{$x($site)}</pb:site>\n"
-        . "        <pb:author>{$x($author)}</pb:author>\n"
-        . "    </url>\n";
-}
-
 // New Interview or update?
 
 $interviewPath = $siteDir . "/interviews/$slug.html";
 $isUpdate = false;
-$today = date('Y-m-d');
 $published = $today;
 [$author, $authorUrl] = DEFAULT_AUTHOR;
 
@@ -345,6 +339,10 @@ if ($slug !== '' && is_file($interviewPath)) {
     }
 }
 $updated = $isUpdate ? $today : $published;
+$scheduled = !$isUpdate && ($opts['queue'] || $published > $today);
+if ($isUpdate && $opts['queue']) {
+    $errors[] = "--queue is for new Interviews: interviews/$slug.html is already published.";
+}
 
 // Markdown -> HTML
 
@@ -635,7 +633,7 @@ $message = $opts['message'] ?? ($isUpdate
     ? "edit: revised the interview with $title."
     : "post: the interview with $title.");
 
-say(($isUpdate ? 'Updating' : 'Publishing') . ": $title");
+say(($isUpdate ? 'Updating' : ($scheduled ? 'Scheduling' : 'Publishing')) . ": $title");
 say("  URL:       $interviewUrl");
 say("  Site:      $site");
 say("  Byline:    $author");
@@ -643,7 +641,88 @@ say("  Published: " . human_date($published) . ($isUpdate ? '  |  Updated: ' . h
 if ($images) {
     say('  Images:    ' . implode(', ', array_keys($images)));
 }
-say("  Commit:    $message");
+say($scheduled ? "  Releases:  " . human_date($published) . ' (no commit now; the release commits it)' : "  Commit:    $message");
+
+// Scheduled: a bundle for the server's queue, and nothing else changes
+
+if ($scheduled) {
+    $bundleName = "$published-$slug";
+    $bundleDir = "$siteDir/scheduled/$bundleName";
+    $oldBundles = array_values(array_filter(list_bundles("$siteDir/scheduled"), fn($b) => $b['slug'] === $slug));
+    $bundleFiles = array_merge(
+        array_map(fn($d) => "scheduled/$bundleName/$d", array_keys($images)),
+        ["scheduled/$bundleName/interview.html", "scheduled/$bundleName/entry.xml"] // entry.xml last: it completes the bundle
+    );
+    $deployCmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/deploy.php') . ' --queue --queue-replace=' . escapeshellarg($slug)
+        . ' ' . implode(' ', array_map('escapeshellarg', $bundleFiles));
+
+    say("  Bundle:    scheduled/$bundleName/");
+    $sameDay = array_filter(list_bundles("$siteDir/scheduled"), fn($b) => $b['date'] === $published && $b['slug'] !== $slug);
+    if ($sameDay || published_on($sitemap, $published)) {
+        say("  Warning:   another Interview already has " . human_date($published) . '; only one goes out a day, so this one will slip to a later day.');
+    }
+    foreach ($oldBundles as $b) {
+        if ($b['dir'] !== $bundleDir) {
+            say('  Replaces:  scheduled/' . basename($b['dir']) . '/ (dropped here and in the queue)');
+        }
+    }
+
+    if ($opts['dry-run']) {
+        $preview = sys_get_temp_dir() . "/publish-preview-$slug.html";
+        file_put_contents($preview, $interviewHtml);
+        say();
+        say('Sitemap Entry (inserted on release):');
+        echo $entry;
+        say();
+        say("Dry run: nothing changed. The rendered Interview is at $preview");
+        exit(0);
+    }
+
+    $deploying = !$opts['no-deploy'];
+    if ($deploying) {
+        say();
+        if (!ask('Schedule and upload to the queue?')) {
+            exit(1);
+        }
+    }
+
+    foreach ($oldBundles as $b) {
+        remove_tree($b['dir']);
+    }
+    foreach ($images as $dest => $source) {
+        @mkdir(dirname("$bundleDir/$dest"), 0755, true);
+        copy($source, "$bundleDir/$dest");
+    }
+    @mkdir($bundleDir, 0755, true);
+    file_put_contents("$bundleDir/interview.html", $interviewHtml);
+    file_put_contents("$bundleDir/entry.xml", $entry);
+    say();
+    say("Bundle written: scheduled/$bundleName/");
+
+    if ($deploying) {
+        say();
+        passthru($deployCmd, $queueCode);
+        if ($queueCode !== 0) {
+            fail("The upload to the queue failed (output above). The bundle is written locally; run publish again to retry.");
+        }
+    } else {
+        say("Not uploaded (--no-deploy). To upload it:");
+        say("  php assets/files/scripts/deploy.php --queue --queue-replace=$slug " . implode(' ', $bundleFiles));
+    }
+
+    $fmLines = set_frontmatter($fmLines, 'Note Status', 'Scheduled');
+    if (!isset($fm['Note Type'])) {
+        $fmLines = set_frontmatter($fmLines, 'Note Type', 'Interview');
+    }
+    $fmLines = set_frontmatter($fmLines, 'Note Published', $published, false);
+    $fmLines = set_frontmatter($fmLines, 'Note URL', $interviewUrl, false);
+    [, $originalBody] = split_draft($draftText);
+    file_put_contents($draftPath, "---\n" . implode("\n", $fmLines) . "\n---\n" . $originalBody);
+    say('Draft updated with Note Status "Scheduled", Note Published and Note URL.');
+    say();
+    say("Scheduled: $interviewUrl goes live on " . human_date($published) . ' when release.php runs.');
+    exit(0);
+}
 
 // Dry run stops here
 
@@ -712,17 +791,11 @@ foreach ($images as $dest => $source) {
 
 file_put_contents($interviewPath, $interviewHtml);
 
-$found = find_entry($sitemap, $interviewUrl);
-if ($found) {
-    $sitemap = substr_replace($sitemap, $entry, $found[0], $found[1]);
-} else {
-    // Newest first: a new Interview goes straight after the marker.
-    $marker = "    <!-- INTERVIEWS -->\n\n";
-    if (!str_contains($sitemap, $marker)) {
-        rollback();
-        fail("Couldn't find where Interviews start in sitemap.xml (looked for '<!-- INTERVIEWS -->').");
-    }
-    $sitemap = str_replace($marker, $marker . $entry . "\n", $sitemap);
+// Newest first: a new Interview goes straight after the marker.
+$sitemap = sitemap_insert($sitemap, $interviewUrl, $entry);
+if ($sitemap === null) {
+    rollback();
+    fail("Couldn't find where Interviews start in sitemap.xml (looked for '<!-- INTERVIEWS -->').");
 }
 file_put_contents($sitemapPath, $sitemap);
 
@@ -843,6 +916,7 @@ $ignored = array_values(array_diff($changed, $tracked));
 say();
 passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/ship.php')
     . ($opts['no-deploy'] ? ' --no-deploy' : '')
+    . ($opts['now'] !== null ? ' --now=' . escapeshellarg($opts['now']) : '')
     . ($ignored ? ' ' . implode(' ', array_map('escapeshellarg', $ignored)) : ''), $shipCode);
 
 say();

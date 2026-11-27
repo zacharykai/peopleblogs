@@ -11,6 +11,8 @@
  *   php assets/files/scripts/deploy.php interviews/rusty.html interviews/index.html ...
  *   php assets/files/scripts/deploy.php --manifest=deploy-manifest.txt
  *   php assets/files/scripts/deploy.php --dry-run interviews/rusty.html
+ *   php assets/files/scripts/deploy.php --queue --queue-replace=mike scheduled/2026-12-01-mike/entry.xml ...
+ *   php assets/files/scripts/deploy.php --queue --queue-replace=mike     (cancels a scheduled Interview)
  *
  * File paths are given relative to the repo root and uploaded to the same
  * relative path under DEPLOY_REMOTE_BASE. A manifest file lists one path
@@ -24,56 +26,27 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
-require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/deploy-common.php';
 
 // This script lives at <site>/assets/files/scripts/, so the site root is three
 // directories up.
 $repoRoot = dirname(__DIR__, 3);
 
 use phpseclib3\Net\SFTP;
-use phpseclib3\Crypt\PublicKeyLoader;
-use phpseclib3\System\SSH\Agent;
-
-function fail(string $message): never
-{
-    fwrite(STDERR, "Error: {$message}\n");
-    exit(1);
-}
-
-function loadEnvFile(string $path): void
-{
-    if (!is_file($path)) {
-        return;
-    }
-    foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
-            continue;
-        }
-        [$key, $value] = explode('=', $line, 2);
-        $key = trim($key);
-        $value = trim($value, " \t\"'");
-        if ($key !== '' && getenv($key) === false) {
-            putenv("{$key}={$value}");
-        }
-    }
-}
-
-function env(string $key, ?string $default = null): ?string
-{
-    $value = getenv($key);
-    return ($value === false || $value === '') ? $default : $value;
-}
 
 /** Parse CLI args into [files[], options{}]. */
 function parseArgs(array $argv): array
 {
     $files = [];
-    $options = ['dry-run' => false, 'manifest' => null];
+    $options = ['dry-run' => false, 'manifest' => null, 'queue' => false, 'queue-replace' => null];
 
     foreach (array_slice($argv, 1) as $arg) {
         if ($arg === '--dry-run') {
             $options['dry-run'] = true;
+        } elseif ($arg === '--queue') {
+            $options['queue'] = true;
+        } elseif (str_starts_with($arg, '--queue-replace=')) {
+            $options['queue-replace'] = substr($arg, strlen('--queue-replace='));
         } elseif (str_starts_with($arg, '--manifest=')) {
             $options['manifest'] = substr($arg, strlen('--manifest='));
         } else {
@@ -101,20 +74,23 @@ loadEnvFile($repoRoot . '/.env');
 
 [$files, $options] = parseArgs($argv);
 
-if (empty($files)) {
+if ($options['queue-replace'] !== null && !$options['queue']) {
+    fail("--queue-replace only works with --queue.");
+}
+if ($options['queue-replace'] !== null && !preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $options['queue-replace'])) {
+    fail("--queue-replace needs a slug: lowercase letters, numbers and hyphens.");
+}
+if (empty($files) && $options['queue-replace'] === null) {
     fail("No files given. Usage: php assets/files/scripts/deploy.php file1 file2 ... OR --manifest=path.txt");
 }
 
-$remoteBase = env('DEPLOY_REMOTE_BASE');
+$remoteKey = $options['queue'] ? 'DEPLOY_QUEUE_BASE' : 'DEPLOY_REMOTE_BASE';
+$remoteBase = env($remoteKey);
 $host = env('DEPLOY_HOST');
-$port = (int) env('DEPLOY_PORT', '22');
 $user = env('DEPLOY_USER');
-$pass = env('DEPLOY_PASS');
-$keyPath = env('DEPLOY_KEY_PATH');
-$keyPassphrase = env('DEPLOY_KEY_PASSPHRASE', '');
 
 if (!$host || !$user || !$remoteBase) {
-    fail("DEPLOY_HOST, DEPLOY_USER, and DEPLOY_REMOTE_BASE must be set (via .env or the environment). See .env.example.");
+    fail("DEPLOY_HOST, DEPLOY_USER, and {$remoteKey} must be set (via .env or the environment). See .env.example.");
 }
 
 // Local-only files that must never reach the web root.
@@ -122,7 +98,7 @@ function isExcluded(string $relativePath): bool
 {
     $basename = basename($relativePath);
     $excludedNames = ['deploy-manifest.txt', '.gitignore', 'README.md', 'LICENSE'];
-    $excludedPrefixes = ['.git/', '.claude/', 'assets/files/scripts/'];
+    $excludedPrefixes = ['.git/', '.claude/', 'assets/files/scripts/', 'scheduled/'];
 
     if ($basename === '.env' || str_starts_with($basename, '.env.') || in_array($relativePath, $excludedNames, true)) {
         return true;
@@ -153,17 +129,27 @@ foreach ($files as $relativePath) {
     }
     $relativePath = substr($realLocal, strlen($realRoot) + 1);
 
-    if (isExcluded($relativePath)) {
+    if ($options['queue']) {
+        if (!preg_match('#^scheduled/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/#', $relativePath)) {
+            fail("--queue only uploads files inside a scheduled/<date>-<slug>/ bundle: {$relativePath}");
+        }
+        $remotePath = substr($relativePath, strlen('scheduled/'));
+    } elseif (isExcluded($relativePath)) {
         fail("Refusing to upload local-only file: {$relativePath}");
+    } else {
+        $remotePath = $relativePath;
     }
 
     $resolved[] = [
         'relative' => $relativePath,
         'local' => $localPath,
-        'remote' => rtrim($remoteBase, '/') . '/' . $relativePath,
+        'remote' => rtrim($remoteBase, '/') . '/' . $remotePath,
     ];
 }
 
+if ($options['queue-replace'] !== null) {
+    echo "Queue bundles to delete first: *-{$options['queue-replace']}/ in {$remoteBase}\n\n";
+}
 echo "Files to upload:\n";
 foreach ($resolved as $file) {
     echo "  {$file['relative']} -> {$file['remote']}\n";
@@ -175,26 +161,16 @@ if ($options['dry-run']) {
     exit(0);
 }
 
-$sftp = new SFTP($host, $port);
+$sftp = connectSftp();
 
-$authed = false;
-if ($keyPath) {
-    if (!is_file($keyPath)) {
-        fail("DEPLOY_KEY_PATH set but file not found: {$keyPath}");
+if ($options['queue-replace'] !== null) {
+    $listing = $sftp->nlist(rtrim($remoteBase, '/'));
+    foreach (is_array($listing) ? $listing : [] as $name) {
+        if (preg_match('/^\d{4}-\d{2}-\d{2}-' . preg_quote($options['queue-replace'], '/') . '$/', $name)) {
+            $sftp->delete(rtrim($remoteBase, '/') . '/' . $name, true);
+            echo "  removed   {$name}/\n";
+        }
     }
-    $key = PublicKeyLoader::load(file_get_contents($keyPath), $keyPassphrase ?: false);
-    $authed = $sftp->login($user, $key);
-} elseif ($pass) {
-    $authed = $sftp->login($user, $pass);
-} elseif (getenv('SSH_AUTH_SOCK')) {
-    // No key or password configured: fall back to the running SSH agent.
-    $authed = $sftp->login($user, new Agent());
-} else {
-    fail("No credentials configured. Set DEPLOY_PASS or DEPLOY_KEY_PATH, or run an SSH agent.");
-}
-
-if (!$authed) {
-    fail("Authentication failed for {$user}@{$host}:{$port}.");
 }
 
 $failures = [];

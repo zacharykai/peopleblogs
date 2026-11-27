@@ -14,6 +14,11 @@
  *                  last deploy. Needed once, before refs/deploy/live exists.
  *   --dry-run      Show what would be pushed and uploaded; change nothing.
  *   --no-deploy    Push, but don't upload. The next ship deploys these files.
+ *   --now=DATE     Pretend today is DATE (YYYY-MM-DD), to test.
+ *
+ * Before anything else, scheduled Interviews that have come due are released
+ * from scheduled/ into the site and committed (release.php does the same on
+ * the server), so this ship never overwrites a release with older pages.
  *
  * Extra paths are deployed along with the changed files, for gitignored files
  * git can't see. Deleted and renamed-away files are listed
@@ -28,6 +33,8 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/release-lib.php';
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
@@ -36,7 +43,7 @@ if (PHP_SAPI !== 'cli') {
 const LIVE_REF = 'refs/deploy/live';
 const BRANCH = 'main';
 const NOT_DEPLOYED_NAMES = ['deploy-manifest.txt', '.gitignore', 'README.md', 'LICENSE'];
-const NOT_DEPLOYED_PREFIXES = ['.git/', '.claude/', 'assets/files/scripts/'];
+const NOT_DEPLOYED_PREFIXES = ['.git/', '.claude/', 'assets/files/scripts/', 'scheduled/'];
 
 $siteDir = dirname(__DIR__, 3);
 
@@ -77,11 +84,13 @@ function not_deployed(string $rel): bool {
 
 // Arguments
 
-$opts = ['dry-run' => false, 'no-deploy' => false, 'since' => null];
+$opts = ['dry-run' => false, 'no-deploy' => false, 'since' => null, 'now' => null];
 $extras = [];
 foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--since=')) {
         $opts['since'] = substr($arg, strlen('--since='));
+    } elseif (str_starts_with($arg, '--now=')) {
+        $opts['now'] = substr($arg, strlen('--now='));
     } elseif (in_array($arg, ['--dry-run', '--no-deploy'], true)) {
         $opts[ltrim($arg, '-')] = true;
     } elseif (str_starts_with($arg, '-')) {
@@ -96,6 +105,14 @@ foreach (array_slice($argv, 1) as $arg) {
 git('symbolic-ref --quiet --short HEAD', $out);
 if (($out[0] ?? '') !== BRANCH) {
     fail('Not on ' . BRANCH . ' (on ' . ($out[0] ?? 'a detached HEAD') . '). Switch to ' . BRANCH . ' before shipping.');
+}
+
+// Release what has come due, locally (a dry run only reports it)
+
+$released = release_and_commit($siteDir, site_today($opts['now']), $opts['dry-run']);
+if ($released && $opts['dry-run']) {
+    say('(Dry run: the releases above are not made, so the lists below leave them out.)');
+    say();
 }
 
 if ($opts['since'] !== null) {

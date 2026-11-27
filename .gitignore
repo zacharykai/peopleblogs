@@ -7,3 +7,5 @@
 assets/files/scripts/vendor/
 assets/files/scripts/composer.lock
 deploy-manifest.txt
+
+scheduled/

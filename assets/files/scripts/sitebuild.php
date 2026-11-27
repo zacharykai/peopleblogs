@@ -12,7 +12,13 @@
  *   - assets/rss.xml          the latest 25 Interviews, full text
  *
  * Usage:
- *   php assets/files/scripts/sitebuild.php
+ *   php assets/files/scripts/sitebuild.php [--root=<site root>] [--now=YYYY-MM-DD]
+ *
+ * --root  Build another copy of the site (default: the repo this script is in).
+ *         Templates always come from beside this script, so a copy of
+ *         sitebuild.php, smartquotes.php and templates/page.html can build a
+ *         docroot on its own (see server-install.php).
+ * --now   Pretend today is this date (only matters for an empty site).
  */
 
 if (PHP_SAPI !== 'cli') {
@@ -103,13 +109,13 @@ function load_entries(string $site_dir, string $site_url): array {
 
 function newest_date(array $interviews): string {
     $dates = array_merge(array_column($interviews, 'published'), array_column($interviews, 'updated'));
-    return $dates ? max($dates) : date('Y-m-d');
+    return $dates ? max($dates) : ($GLOBALS['build_now'] ?? date('Y-m-d'));
 }
 
 // Pages
 
 function render_page(string $site_dir, array $vars, string $current_nav = ''): string {
-    $page = file_get_contents($site_dir . 'assets/files/scripts/templates/page.html');
+    $page = file_get_contents(__DIR__ . '/templates/page.html');
     foreach ($vars as $key => $value) {
         $page = str_replace('{{' . $key . '}}', $value, $page);
     }
@@ -390,7 +396,27 @@ function bake_feed(string $site_dir, string $site_url, array $interviews, int $l
 
 // This script lives at <site>/assets/files/scripts/sitebuild.php, so the site
 // root is three directories up.
-$site_dir = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR;
+$site_dir = dirname(__DIR__, 3);
+$build_now = null;
+foreach (array_slice($argv, 1) as $arg) {
+    if (str_starts_with($arg, '--root=')) {
+        $site_dir = substr($arg, strlen('--root='));
+    } elseif (str_starts_with($arg, '--now=')) {
+        $build_now = substr($arg, strlen('--now='));
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $build_now)) {
+            log_msg('ERROR: --now must be a date like 2026-12-01');
+            exit(1);
+        }
+    } else {
+        log_msg('ERROR: unknown option: ' . $arg);
+        exit(1);
+    }
+}
+$site_dir = rtrim($site_dir, '/') . DIRECTORY_SEPARATOR;
+if (!is_file($site_dir . 'sitemap.xml')) {
+    log_msg('ERROR: no sitemap.xml in ' . $site_dir);
+    exit(1);
+}
 $site_url = 'https://peopleandblogs.com/';
 
 $entries = load_entries($site_dir, $site_url);
