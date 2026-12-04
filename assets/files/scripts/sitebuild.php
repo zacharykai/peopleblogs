@@ -10,6 +10,7 @@
  *   - index.html              the latest Interviews, between markers
  *   - sitemap.html            every page and Interview
  *   - assets/rss.xml          the latest 25 Interviews, full text
+ *   - assets/blogroll.opml    every interviewee's blog, as an OPML outline
  *   - interviews/<slug>.html  the Previous and Next links of every Interview, between markers
  *
  * Usage:
@@ -175,6 +176,8 @@ function bake_interviews_index(string $site_dir, array $entries): void {
 
                 <p>All $count interviews are listed below, newest first. Pick a name and wander in.</p>
 
+                <p>Prefer a list to wander through? Every interviewee’s blog is in <a href="/assets/blogroll.opml">one OPML file</a>.</p>
+
                 <!-- Interview List -->$groups
             </section>
 HTML;
@@ -308,6 +311,45 @@ function bake_pagers(string $site_dir, array $interviews): void {
         }
     }
     log_msg("WROTE Previous and Next links ($written of $count Interviews changed)");
+}
+
+// Blogroll
+
+function bake_blogroll(string $site_dir, array $interviews): void {
+    $rows = array_filter($interviews, fn($i) => $i['site'] !== '');
+    usort($rows, fn($a, $b) => strcasecmp($a['title'], $b['title']));
+
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $opml = $dom->createElement('opml');
+    $opml->setAttribute('version', '2.0');
+    $dom->appendChild($opml);
+
+    $head = $dom->createElement('head');
+    $opml->appendChild($head);
+    $head->appendChild($dom->createElement('title', 'People And Blogs Interviewees'));
+    $head->appendChild($dom->createElement('ownerName', 'Zachary Kai'));
+    // The newest Interview's date, so a rebuild with no new content leaves the file unchanged.
+    $head->appendChild($dom->createElement('dateModified', date(DATE_RFC2822, strtotime(newest_date($interviews)))));
+
+    $body = $dom->createElement('body');
+    $opml->appendChild($body);
+    $group = $dom->createElement('outline');
+    $group->setAttribute('text', 'People And Blogs Interviewees');
+    $body->appendChild($group);
+
+    foreach ($rows as $i) {
+        $link = $dom->createElement('outline');
+        $link->setAttribute('type', 'link');
+        $link->setAttribute('text', $i['title']);
+        $link->setAttribute('title', $i['title']);
+        $link->setAttribute('htmlUrl', 'https://' . $i['site']);
+        $link->setAttribute('url', 'https://' . $i['site']);
+        $group->appendChild($link);
+    }
+
+    $dom->formatOutput = true;
+    file_put_contents($site_dir . 'assets/blogroll.opml', $dom->saveXML());
+    log_msg('WROTE assets/blogroll.opml (' . count($rows) . ' blogs)');
 }
 
 // Feed
@@ -487,6 +529,9 @@ bake_sitemap($site_dir, $entries);
 
 log_msg('RUN  bake-pagers');
 bake_pagers($site_dir, $entries['interviews']);
+
+log_msg('RUN  bake-blogroll');
+bake_blogroll($site_dir, $entries['interviews']);
 
 log_msg('RUN  bake-feed');
 bake_feed($site_dir, $site_url, $entries['interviews']);

@@ -63,7 +63,7 @@ if (PHP_SAPI !== 'cli') {
 
 const BRANCH = 'main';
 const DRAFTS_FOLDER = 'work/people-blogs-drafts';
-const SNAPSHOT_EXTENSIONS = ['html', 'xml'];
+const SNAPSHOT_EXTENSIONS = ['html', 'xml', 'opml', 'json'];
 const SKIP_DIRS = ['.git', 'vendor', 'node_modules'];
 const DEFAULT_AUTHOR = ['Zachary Kai', 'https://zacharykai.net/'];
 const AUTHORS = [

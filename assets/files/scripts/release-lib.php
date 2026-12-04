@@ -15,7 +15,7 @@ declare(strict_types=1);
 const SITE_URL = 'https://peopleandblogs.com';
 const BUNDLE_PATTERN = '/^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$/';
 // Written by a release, so a local one commits exactly these besides the Interview and its images.
-const RELEASE_DERIVED = ['sitemap.xml', 'index.html', 'interviews/index.html', 'sitemap.html', 'assets/rss.xml'];
+const RELEASE_DERIVED = ['sitemap.xml', 'index.html', 'interviews/index.html', 'sitemap.html', 'assets/rss.xml', 'assets/blogroll.opml'];
 
 // PHP's own ini may say UTC; dates should be the machine's local day.
 if (preg_match('#zoneinfo/(.+)$#', (string) @readlink('/etc/localtime'), $m)) {
