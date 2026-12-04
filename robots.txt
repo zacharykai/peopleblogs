@@ -41,7 +41,15 @@ Disallow: /
 
 # Folders
 
+User-agent: *
+Allow: /assets/atom.xml
+Allow: /assets/blogroll.opml
+Allow: /assets/feed.json
+Allow: /assets/imgs/
+Allow: /assets/rss.xml
+Allow: /assets/style.css
 Disallow: /assets/
+Disallow: /assets/files/
 
 # Files
 
