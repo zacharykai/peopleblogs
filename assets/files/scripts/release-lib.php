@@ -242,6 +242,15 @@ function release_build(string $root): bool {
     return true;
 }
 
+/** md5 of every Interview page, by site-relative path. */
+function interview_hashes(string $root): array {
+    $hashes = [];
+    foreach (glob($root . '/interviews/*.html') ?: [] as $file) {
+        $hashes['interviews/' . basename($file)] = md5_file($file);
+    }
+    return $hashes;
+}
+
 /** "A", "A and B", "A, B and C". */
 function name_list(array $names): string {
     $last = array_pop($names);
@@ -267,6 +276,10 @@ function release_and_commit(string $root, string $now, bool $dry): array {
     })();
     $touched = array_merge(RELEASE_DERIVED, ...array_map(fn($r) => $r['files'], $released));
     $git('status --porcelain -- ' . implode(' ', array_map('escapeshellarg', $touched)), $dirty);
+    // The build also gives the Interview before the new one its Next link, so
+    // it rewrites an older Interview; note which are dirty to commit only the build's changes.
+    $git('status --porcelain -- interviews', $dirtyInterviews);
+    $interviewHashes = interview_hashes($root);
     if ($dirty) {
         fwrite(STDERR, PHP_EOL . "Error: scheduled Interviews are due, but these files have uncommitted changes. Commit or stash them first:" . PHP_EOL . '  '
             . implode(PHP_EOL . '  ', $dirty) . PHP_EOL);
@@ -279,6 +292,15 @@ function release_and_commit(string $root, string $now, bool $dry): array {
         fwrite(STDERR, PHP_EOL . 'Error: the Site Build failed after releasing scheduled Interviews (output above). Nothing was committed.' . PHP_EOL);
         exit(1);
     }
+    // Interviews the build rewrote (the one before the new one) are part of this release.
+    $rewritten = array_keys(array_filter(interview_hashes($root), fn($h, $rel) => ($interviewHashes[$rel] ?? null) !== $h, ARRAY_FILTER_USE_BOTH));
+    $dirtyPaths = array_map(fn($l) => trim(substr($l, 3), '"'), $dirtyInterviews);
+    if ($clash = array_intersect($rewritten, $dirtyPaths)) {
+        fwrite(STDERR, PHP_EOL . "Error: the build changed Interviews that already had uncommitted edits. Nothing was committed; review and commit these:" . PHP_EOL . '  '
+            . implode(PHP_EOL . '  ', $clash) . PHP_EOL);
+        exit(1);
+    }
+    $touched = array_merge($touched, $rewritten);
     $git('add -- ' . implode(' ', array_map('escapeshellarg', array_unique($touched))));
     $message = 'post: the interview with ' . name_list(array_column($released, 'title')) . '.';
     if ($git('commit -m ' . escapeshellarg($message), $out) !== 0) {

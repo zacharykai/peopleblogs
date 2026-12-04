@@ -10,6 +10,7 @@
  *   - index.html              the latest Interviews, between markers
  *   - sitemap.html            every page and Interview
  *   - assets/rss.xml          the latest 25 Interviews, full text
+ *   - interviews/<slug>.html  the Previous and Next links of every Interview, between markers
  *
  * Usage:
  *   php assets/files/scripts/sitebuild.php [--root=<site root>] [--now=YYYY-MM-DD]
@@ -255,6 +256,60 @@ HTML;
     log_msg('WROTE sitemap.html (' . count($entries['pages']) . " pages, $count Interviews)");
 }
 
+// Previous And Next
+
+/**
+ * Fills the Previous and Next links of every Interview, in the head and at the
+ * end of the page, between the PAGER-LINKS and PAGER markers. Interviews are
+ * ordered by published date. "Previous" is the one before it, "Next" the one
+ * after; the oldest has no Previous and the newest no Next. Only files whose
+ * links change are written, so publishing one Interview touches the page
+ * before it and nothing else.
+ */
+function bake_pagers(string $site_dir, array $interviews): void {
+    $count = count($interviews);
+    $written = 0;
+    foreach ($interviews as $k => $i) {
+        // $interviews is newest first.
+        $next = $interviews[$k - 1] ?? null;
+        $prev = $interviews[$k + 1] ?? null;
+        $file = $site_dir . ltrim($i['path'], '/') . '.html';
+        if (!file_exists($file)) {
+            continue;
+        }
+
+        $links = '';
+        $items = '';
+        foreach ([['prev', 'Previous', $prev], ['next', 'Next', $next]] as [$rel, $label, $target]) {
+            if ($target === null) {
+                continue;
+            }
+            $links .= '        <link rel="' . $rel . '" href="' . esc($target['path']) . '">' . "\n";
+            $items .= '                <a class="pager-' . $rel . '" href="' . esc($target['path']) . '" rel="' . $rel . '">'
+                    . '<span class="pager-label">' . $label . ':</span> '
+                    . '<span class="pager-name">' . esc_text($target['title']) . '</span></a>' . "\n";
+        }
+        $nav = $items === '' ? '' : "            <nav class=\"pager\" aria-label=\"More Interviews\">\n$items            </nav>\n";
+
+        $old = file_get_contents($file);
+        $new = $old;
+        foreach (['PAGER-LINKS' => [$links, '        '], 'PAGER' => [$nav, '            ']] as $name => [$replacement, $indent]) {
+            $pattern = '/<!-- ' . $name . '-START -->.*?<!-- ' . $name . '-END -->/s';
+            if (!preg_match($pattern, $new)) {
+                log_msg('WARNING: ' . $name . ' markers not found in ' . basename($file));
+                continue 2;
+            }
+            $block = '<!-- ' . $name . "-START -->\n" . $replacement . $indent . '<!-- ' . $name . '-END -->';
+            $new = preg_replace_callback($pattern, fn() => $block, $new);
+        }
+        if ($new !== $old) {
+            file_put_contents($file, $new);
+            $written++;
+        }
+    }
+    log_msg("WROTE Previous and Next links ($written of $count Interviews changed)");
+}
+
 // Feed
 
 function interview_content(string $file, string $site_url): array {
@@ -429,6 +484,9 @@ bake_homepage($site_dir, $entries['interviews']);
 
 log_msg('RUN  bake-sitemap');
 bake_sitemap($site_dir, $entries);
+
+log_msg('RUN  bake-pagers');
+bake_pagers($site_dir, $entries['interviews']);
 
 log_msg('RUN  bake-feed');
 bake_feed($site_dir, $site_url, $entries['interviews']);

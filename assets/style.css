@@ -330,6 +330,30 @@ a.card:focus-visible {
     overflow-wrap: anywhere;
 }
 
+/* ---- Previous And Next ---- */
+
+/* Sits at the end of an interview: one link back, one link forward. The double rule matches the footer's. */
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    border-top: 3px double var(--rule);
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+}
+
+.pager-next {
+    margin-left: auto;
+    text-align: right;
+}
+
+.pager-label {
+    color: var(--muted);
+}
+
 /* ---- Lists ---- */
 
 /* Orange markers everywhere, including inside interviews. */
