@@ -105,6 +105,17 @@
     <!-- INTERVIEWS -->
 
     <url>
+        <!-- Bisha -->
+        <pb:title>Bisha</pb:title>
+        <loc>https://peopleandblogs.com/interviews/bisha</loc>
+        <pb:published>2026-12-04</pb:published>
+        <lastmod>2026-12-04</lastmod>
+        <pb:content>a zero-framework Neocities site, field notes from everyday life, and a blog that earns nothing by design.</pb:content>
+        <pb:site>bisha.neocities.org</pb:site>
+        <pb:author>Zachary Kai</pb:author>
+    </url>
+
+    <url>
         <!-- Mike -->
         <pb:title>Mike</pb:title>
         <loc>https://peopleandblogs.com/interviews/mike</loc>
