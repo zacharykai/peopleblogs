@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <title>People And Blogs</title>
+    <!-- Navy header band -->
+    <rect width="32" height="32" fill="#1b3a63"/>
+    <!-- Halftone dots, as on the header band -->
+    <g fill="#e2711d" opacity=".55">
+        <circle cx="26" cy="5" r="1"/>
+        <circle cx="26" cy="10" r="1"/>
+        <circle cx="26" cy="15" r="1"/>
+        <circle cx="26" cy="20" r="1"/>
+    </g>
+    <!-- Slab-serif P in band-text cream -->
+    <g fill="#f8f1e3" transform="translate(0 1)">
+        <rect x="6" y="4" width="8" height="2.5"/>
+        <rect x="9" y="4" width="4.5" height="18"/>
+        <rect x="6" y="19.5" width="11" height="2.5"/>
+        <path fill-rule="evenodd" d="M13 4h4.5a5.75 5.75 0 0 1 0 11.5H13zM13.5 6.5v6.5h3.75a3.25 3.25 0 0 0 0-6.5z"/>
+    </g>
+    <!-- Orange bottom border of the header band -->
+    <rect y="26" width="32" height="6" fill="#e2711d"/>
+</svg>
