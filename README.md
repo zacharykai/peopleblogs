@@ -55,7 +55,7 @@ Each script documents its options at the top of the file. `publish.php`, `ship.p
 
 ## Publishing An Interview
 
-1. Write the interview as a Markdown draft with the frontmatter `publish.php` expects (see the top of the script). Add `Note Topics:` as a list of topic names. Each must already be used in `sitemap.xml`; a typo prints the valid names. A new interview without topics publishes with a warning and stays off `/topics`.
+1. Write the interview as a Markdown draft with the frontmatter `publish.php` expects (see the top of the script). Add `Note Topics:` as a list of topic names. Each must already be used in `sitemap.xml`; a typo prints the valid names. A new interview without topics publishes with a warning and stays off `/topics`. The draft's intro before the first question only needs "This conversation is with NAME."; the "Do go visit ... and say hello!" sentence is generated from `Note Site` and links to it, and one already written in a draft is replaced.
 2. Run a dry run: `php assets/files/scripts/publish.php --dry-run path/to/draft.md`
 3. Run it for real, check the local preview, and confirm the prompt.
 

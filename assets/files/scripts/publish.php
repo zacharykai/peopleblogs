@@ -49,9 +49,12 @@
  * release anything due locally first, and commit it.
  *
  * Draft body: the text before the first heading finishes the intro, after the
- * series line ("This conversation is with Rusty. Do go visit his blog and say
- * hello!"). Each "## Question" heading starts one question and its answer.
- * Headings are put in title case.
+ * series line ("This conversation is with Rusty."). The visit sentence ("Do go
+ * visit alien.c64sets.com and say hello!") is generated from Note Site, linked
+ * to https:// plus that address; a Draft that still writes its own "Do go
+ * visit ... say hello!" sentence has it replaced by the generated one. Each
+ * "## Question" heading starts one question and its answer. Headings are put in
+ * title case.
  */
 
 declare(strict_types=1);
@@ -79,6 +82,12 @@ const INTRO_START = '<a href="/about">People And Blogs</a> is a series founded b
     . '<a href="https://manuelmoreale.com/" rel="noopener">Manuel Moreale</a> and now run by '
     . '<a href="https://zacharykai.net/" rel="noopener">Zachary Kai</a>, featuring the people behind '
     . 'personal blogs and the stories of their corners of the web.';
+
+/** The intro's visit sentence for a blog address (Note Site): the address is the link text. */
+function visit_sentence(string $site): string {
+    $address = rtrim(preg_replace('#^https?://#i', '', trim($site)), '/');
+    return 'Do go visit <a href="https://' . esc_attr($address) . '" rel="noopener">' . esc($address) . '</a> and say hello!';
+}
 
 $siteDir = dirname(__DIR__, 3);
 $errors = [];
@@ -603,13 +612,17 @@ function render_body(string $markdown, int $lineOffset): array {
         } elseif ($questions) {
             $questions[count($questions) - 1][] = $b;
         } elseif ($b['type'] === 'p') {
-            $intro[] = substr($b['html'], 3, -4);
+            // The visit sentence is generated from Note Site; one a Draft still carries is dropped.
+            $text = trim(preg_replace('/\s*Do go visit\b.*?say hello!\s*/s', ' ', substr($b['html'], 3, -4)));
+            if ($text !== '') {
+                $intro[] = $text;
+            }
         } else {
             $errors[] = 'Only plain paragraphs can go before the first question; they finish the intro.';
         }
     }
     if (!$intro) {
-        $errors[] = 'The Draft needs an intro line before the first question, e.g. "This conversation is with Rusty. Do go visit his blog and say hello!"';
+        $errors[] = 'The Draft needs an intro line before the first question, e.g. "This conversation is with Rusty."';
     }
     if (!$questions) {
         $errors[] = 'The Draft has no questions. Start each one with a "## " heading.';
@@ -654,7 +667,7 @@ $interviewHtml = strtr(file_get_contents(__DIR__ . '/templates/interview.html'),
     '{{UPDATED_HUMAN}}' => human_date($updated),
     '{{AUTHOR}}' => $author,
     '{{AUTHOR_URL}}' => $authorUrl,
-    '{{INTRO}}' => INTRO_START . ' ' . $introHtml,
+    '{{INTRO}}' => INTRO_START . ' ' . $introHtml . ' ' . visit_sentence($site),
     '{{CONTENT}}' => $bodyHtml,
     '{{JSONLD}}' => jsonld_interview(smart_quotes($title), $description, $interviewUrl, $published, $updated, $author, $authorUrl, $site),
 ]);
