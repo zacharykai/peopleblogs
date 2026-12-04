@@ -102,6 +102,15 @@
         <pb:content>the people behind the series, and the license for the RSS icon.</pb:content>
     </url>
 
+    <url>
+        <!-- Contact -->
+        <pb:title>Contact</pb:title>
+        <loc>https://peopleandblogs.com/contact</loc>
+        <pb:published>2026-12-05</pb:published>
+        <lastmod>2026-12-05</lastmod>
+        <pb:content>how to get in touch.</pb:content>
+    </url>
+
     <!-- INTERVIEWS -->
 
     <url>
