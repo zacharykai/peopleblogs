@@ -127,9 +127,11 @@ function restamp(string $entry, string $html, string $old, string $today): array
         ["<pb:published>$today</pb:published>", "<lastmod>$today</lastmod>"], $entry);
     $html = str_replace(
         ['<meta name="date" content="' . $old . '">', '<meta name="last-modified" content="' . $old . '">',
+         '<meta property="article:published_time" content="' . $old . '">', '<meta property="article:modified_time" content="' . $old . '">',
          '<time class="dt-published" datetime="' . $old . '">' . $humanOld . '</time>',
          '<time class="dt-updated" datetime="' . $old . '">' . $humanOld . '</time>'],
         ['<meta name="date" content="' . $today . '">', '<meta name="last-modified" content="' . $today . '">',
+         '<meta property="article:published_time" content="' . $today . '">', '<meta property="article:modified_time" content="' . $today . '">',
          '<time class="dt-published" datetime="' . $today . '">' . $humanNew . '</time>',
          '<time class="dt-updated" datetime="' . $today . '">' . $humanNew . '</time>'],
         $html);
