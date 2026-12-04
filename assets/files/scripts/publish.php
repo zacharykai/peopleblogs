@@ -31,6 +31,11 @@
  *   Note Blurb        optional sitemap line (defaults to the Description)
  *   Note Published    optional, to backdate a new Interview, or, if it's a date
  *                     after today, to schedule it (see below)
+ *   Note Topics       optional list, in the same style as Note Status. Each name
+ *                     must already be used in sitemap.xml (a typo lists the valid
+ *                     ones). Written to the Sitemap Entry as <pb:topic>, and the
+ *                     build turns them into /topics. With none, a new Interview
+ *                     publishes with a warning and an update keeps the topics it has.
  * Written back after publishing: Note Status, Note Type, Note Published,
  * Note Updated, Note URL.
  *
@@ -352,6 +357,24 @@ if ($isUpdate && $opts['queue']) {
     $errors[] = "--queue is for new Interviews: interviews/$slug.html is already published.";
 }
 
+// Topics
+
+$topicNames = array_values(array_filter(array_map('trim', $fm['Note Topics'] ?? []), 'strlen'));
+$validTopics = sitemap_topics($sitemap);
+[$topics, $unknownTopics] = resolve_topics($topicNames, $validTopics);
+if ($unknownTopics) {
+    $errors[] = 'Unknown Note Topics: ' . implode(', ', $unknownTopics) . '. Valid topics: ' . implode(', ', $validTopics) . '.';
+}
+$topicsNote = '';
+if (!$topicNames) {
+    // An update with no Note Topics keeps what the Sitemap Entry already has.
+    $found = $isUpdate ? find_entry($sitemap, $interviewUrl) : null;
+    $topics = $found ? entry_topics(substr($sitemap, $found[0], $found[1])) : [];
+    $topicsNote = $topics
+        ? ' (kept from sitemap.xml: the Draft has no Note Topics)'
+        : '  WARNING: no Note Topics, so it will not appear on /topics until some are added';
+}
+
 // Markdown -> HTML
 
 $images = []; // destination (site-relative) => source path
@@ -636,7 +659,7 @@ $interviewHtml = strtr(file_get_contents(__DIR__ . '/templates/interview.html'),
     '{{JSONLD}}' => jsonld_interview(smart_quotes($title), $description, $interviewUrl, $published, $updated, $author, $authorUrl, $site),
 ]);
 
-$entry = sitemap_entry($title, $interviewUrl, $published, $updated, $blurb, $site, $author);
+$entry = sitemap_entry($title, $interviewUrl, $published, $updated, $blurb, $site, $author, $topics);
 
 $message = $opts['message'] ?? ($isUpdate
     ? "edit: revised the interview with $title."
@@ -646,6 +669,7 @@ say(($isUpdate ? 'Updating' : ($scheduled ? 'Scheduling' : 'Publishing')) . ": $
 say("  URL:       $interviewUrl");
 say("  Site:      $site");
 say("  Byline:    $author");
+say('  Topics:    ' . ($topics ? implode(', ', $topics) : 'none') . $topicsNote);
 say("  Published: " . human_date($published) . ($isUpdate ? '  |  Updated: ' . human_date($updated) : ''));
 if ($images) {
     say('  Images:    ' . implode(', ', array_keys($images)));

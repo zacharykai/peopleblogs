@@ -15,7 +15,7 @@ declare(strict_types=1);
 const SITE_URL = 'https://peopleandblogs.com';
 const BUNDLE_PATTERN = '/^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$/';
 // Written by a release, so a local one commits exactly these besides the Interview and its images.
-const RELEASE_DERIVED = ['sitemap.xml', 'index.html', 'interviews/index.html', 'sitemap.html', 'assets/rss.xml', 'assets/blogroll.opml', 'assets/atom.xml', 'assets/feed.json'];
+const RELEASE_DERIVED = ['sitemap.xml', 'index.html', 'interviews/index.html', 'topics.html', 'sitemap.html', 'assets/rss.xml', 'assets/blogroll.opml', 'assets/atom.xml', 'assets/feed.json'];
 
 // PHP's own ini may say UTC; dates should be the machine's local day.
 if (preg_match('#zoneinfo/(.+)$#', (string) @readlink('/etc/localtime'), $m)) {
@@ -53,7 +53,7 @@ function find_entry(string $xml, string $url): ?array {
     return [$start, $end + strlen("    </url>\n") - $start];
 }
 
-function sitemap_entry(string $title, string $url, string $published, string $lastmod, string $blurb, string $site, string $author): string {
+function sitemap_entry(string $title, string $url, string $published, string $lastmod, string $blurb, string $site, string $author, array $topics = []): string {
     $x = fn($s) => htmlspecialchars($s, ENT_XML1 | ENT_NOQUOTES, 'UTF-8');
     $comment = str_replace('--', '–', $title);
     return "    <url>\n"
@@ -65,7 +65,43 @@ function sitemap_entry(string $title, string $url, string $published, string $la
         . "        <pb:content>{$x($blurb)}</pb:content>\n"
         . "        <pb:site>{$x($site)}</pb:site>\n"
         . "        <pb:author>{$x($author)}</pb:author>\n"
+        . implode('', array_map(fn($t) => "        <pb:topic>{$x($t)}</pb:topic>\n", $topics))
         . "    </url>\n";
+}
+
+/** The topics of one <url> block, in the order they are written. */
+function entry_topics(string $entry): array {
+    preg_match_all('#<pb:topic>(.*?)</pb:topic>#s', $entry, $m);
+    return array_map(fn($s) => html_entity_decode($s, ENT_XML1, 'UTF-8'), $m[1]);
+}
+
+/** Every topic already used by an Interview in the sitemap, sorted. */
+function sitemap_topics(string $xml): array {
+    $topics = array_values(array_unique(entry_topics($xml)));
+    sort($topics, SORT_NATURAL | SORT_FLAG_CASE);
+    return $topics;
+}
+
+/**
+ * Matches draft topic names against the valid ones, ignoring case.
+ * Returns [names as the sitemap spells them, names that matched nothing].
+ */
+function resolve_topics(array $names, array $valid): array {
+    $byLower = [];
+    foreach ($valid as $v) {
+        $byLower[strtolower($v)] = $v;
+    }
+    $resolved = [];
+    $unknown = [];
+    foreach ($names as $name) {
+        $hit = $byLower[strtolower(trim($name))] ?? null;
+        if ($hit === null) {
+            $unknown[] = $name;
+        } elseif (!in_array($hit, $resolved, true)) {
+            $resolved[] = $hit;
+        }
+    }
+    return [$resolved, $unknown];
 }
 
 /** Replaces the entry for $url, or puts a new one first (newest first). Null if the marker is missing. */

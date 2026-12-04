@@ -8,12 +8,14 @@
  * regenerates the derived pages and feed:
  *   - interviews/index.html   all Interviews, grouped by year, newest first
  *   - index.html              the latest Interviews, between markers
+ *   - topics.html             every Interview, grouped by topic (topics come from pb:topic in sitemap.xml)
  *   - sitemap.html            every page and Interview
  *   - assets/rss.xml          the latest 25 Interviews, full text
  *   - assets/atom.xml         the same Interviews, as Atom
  *   - assets/feed.json        the same Interviews, as JSON Feed 1.1
  *   - assets/blogroll.opml    every interviewee's blog, as an OPML outline
  *   - interviews/<slug>.html  the Previous and Next links of every Interview, between markers
+ *   - interviews/<slug>.html  the Topics line of every Interview, between markers
  *
  * Usage:
  *   php assets/files/scripts/sitebuild.php [--root=<site root>] [--now=YYYY-MM-DD]
@@ -31,6 +33,28 @@ if (PHP_SAPI !== 'cli') {
 
 require __DIR__ . '/smartquotes.php';
 
+// Topics, in the order topics.html lists them: how it is built, money,
+// the blog itself, subjects. Every pb:topic in sitemap.xml must be listed here.
+const TOPICS = [
+    'Static Site Generators' => 'Blogs built with Jekyll, Hugo, Eleventy, Astro and the like.',
+    'WordPress' => 'Blogs that run on WordPress, hosted or installed on their own server.',
+    'Hosted Platforms' => 'Blogs published on a service that runs the software for them.',
+    'Custom-Built CMS' => 'Blogs that run on a publishing system their author wrote.',
+    'Hand-Coded HTML' => 'Blogs written as plain HTML and CSS, by hand.',
+    'Neocities' => 'Blogs hosted on Neocities.',
+    'Self-Hosting' => 'Blogs on servers or home hardware their authors run themselves.',
+    'IndieWeb' => 'Blogs that follow IndieWeb ideas: your own domain, webmentions, posting on your own site first.',
+    'Reader-Supported' => 'Blogs that earn money from their readers, through memberships, donations or paid subscriptions.',
+    'Free To Run' => 'Blogs that cost little or nothing to keep online.',
+    'Long-Running Blogs' => 'Blogging for roughly fifteen years or more.',
+    'Newsletters' => 'Blogs that also go out by email.',
+    'Personal Journaling' => 'Blogs kept as a diary or a record of everyday life.',
+    'Tech And Programming' => 'Blogs about software, the web and building things with code.',
+    'Design And Art' => 'Blogs about design, illustration and other visual art.',
+    'Writing And Books' => 'Blogs about writing, reading and books.',
+    'Photography' => 'Blogs built around photographs.',
+];
+
 // Helpers
 
 function log_msg(string $msg): void {
@@ -44,6 +68,10 @@ function esc(string $text): string {
 // Body text gets curly quotes (see smartquotes.php); attributes stay as they are.
 function esc_text(string $text): string {
     return esc(smart_quotes($text));
+}
+
+function topic_slug(string $topic): string {
+    return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($topic)), '-');
 }
 
 function display_date(string $date): string {
@@ -96,6 +124,7 @@ function load_entries(string $site_dir, string $site_url): array {
             'blurb'     => (string) $pb->content,
             'site'      => (string) $pb->site,
             'author'    => (string) $pb->author,
+            'topics'    => array_map('strval', iterator_to_array($pb->topic, false)),
         ];
 
         if (strpos($path, '/interviews/') === 0) {
@@ -129,13 +158,13 @@ function render_page(string $site_dir, array $vars, string $current_nav = ''): s
     return $page;
 }
 
-function interview_cards(array $interviews, string $indent): string {
+function interview_cards(array $interviews, string $indent, bool $dates = true): string {
     $cards = '';
     foreach ($interviews as $i) {
         $cards .= $indent . '<a href="' . esc($i['path']) . '" class="card">'
                 . '<span class="card-name">' . esc_text($i['title']) . '</span>'
                 . '<span class="card-site">' . esc($i['site']) . '</span>'
-                . '<time class="card-date" datetime="' . esc($i['published']) . '">' . display_date($i['published']) . '</time>'
+                . ($dates ? '<time class="card-date" datetime="' . esc($i['published']) . '">' . display_date($i['published']) . '</time>' : '')
                 . "</a>\n";
     }
     return $cards;
@@ -195,6 +224,119 @@ HTML;
 
     file_put_contents($site_dir . 'interviews/index.html', $page);
     log_msg("WROTE interviews/index.html ($count Interviews)");
+}
+
+// Topics
+
+/** Interviews by topic, in TOPICS order, each list alphabetical by name. Stops on a topic TOPICS doesn't know. */
+function group_by_topic(array $interviews): array {
+    $groups = [];
+    foreach ($interviews as $i) {
+        foreach ($i['topics'] as $topic) {
+            if (!isset(TOPICS[$topic])) {
+                log_msg('ERROR: unknown topic "' . $topic . '" on ' . $i['path'] . ' (add it to TOPICS in sitebuild.php)');
+                exit(1);
+            }
+            $groups[$topic][] = $i;
+        }
+    }
+    $ordered = [];
+    foreach (array_keys(TOPICS) as $topic) {
+        if (isset($groups[$topic])) {
+            usort($groups[$topic], fn($a, $b) => strcasecmp($a['title'], $b['title']));
+            $ordered[$topic] = $groups[$topic];
+        }
+    }
+    return $ordered;
+}
+
+function bake_topics_page(string $site_dir, array $entries): void {
+    $interviews = $entries['interviews'];
+    $count      = count($interviews);
+    $groups     = group_by_topic($interviews);
+
+    $self      = array_values(array_filter($entries['pages'], fn($p) => $p['path'] === '/topics'));
+    $published = $self[0]['published'] ?? newest_date($interviews);
+    $updated   = max($self[0]['updated'] ?? '', newest_date($interviews));
+
+    $contents = '';
+    $sections = '';
+    foreach ($groups as $topic => $group) {
+        $slug      = topic_slug($topic);
+        $contents .= '                    <li><a href="#' . $slug . '">' . esc_text($topic) . '</a> (' . count($group) . ")</li>\n";
+        $sections .= "\n                <h2 id=\"$slug\">" . esc_text($topic) . "</h2>\n"
+                   . '                <p>' . esc_text(TOPICS[$topic]) . "</p>\n"
+                   . "                <div class=\"cards\">\n"
+                   . interview_cards($group, '                    ', false)
+                   . "                </div>\n";
+    }
+
+    $content = <<<HTML
+            <!-- Page Header -->
+            <header>
+                <!-- Breadcrumbs -->
+                <p class="crumbs"><a href="/">Home</a> / Topics</p>
+                <!-- Page Title -->
+                <h1 id="top" class="p-name">Topics</h1>
+            </header>
+
+            <!-- Page Body -->
+            <section class="e-content">
+
+                <p>All $count interviews, grouped by topic. An interview can sit under several topics. Prefer the full list? It is on the <a href="/interviews">interviews page</a>.</p>
+
+                <!-- Contents -->
+                <nav aria-label="Topics">
+                    <ul>
+$contents                    </ul>
+                </nav>
+$sections
+            </section>
+HTML;
+
+    $page = render_page($site_dir, [
+        'SLUG'        => 'topics',
+        'TITLE'       => 'Topics',
+        'PUBLISHED'   => $published,
+        'UPDATED'     => $updated,
+        'DESCRIPTION' => "All $count People And Blogs interviews grouped by topic, from how a blog is built to what it is about.",
+        'CONTENT'     => $content,
+    ], '/topics');
+
+    file_put_contents($site_dir . 'topics.html', $page);
+    log_msg('WROTE topics.html (' . count($groups) . " topics, $count Interviews)");
+}
+
+/**
+ * Fills the Topics line of every Interview between its TOPICS markers, from
+ * the pb:topic elements of its Sitemap Entry. No topics, no line. Only files
+ * whose line changes are written.
+ */
+function bake_interview_topics(string $site_dir, array $interviews): void {
+    $count = count($interviews);
+    $written = 0;
+    foreach ($interviews as $i) {
+        $file = $site_dir . ltrim($i['path'], '/') . '.html';
+        if (!file_exists($file)) {
+            continue;
+        }
+        $links = array_map(fn($t) => '<a href="/topics#' . topic_slug($t) . '">' . esc_text($t) . '</a>', $i['topics']);
+        $line  = $links ? '                <p class="meta topics">Topics: ' . implode(', ', $links) . "</p>\n" : '';
+
+        $old     = file_get_contents($file);
+        $pattern = '/<!-- TOPICS-START -->.*?<!-- TOPICS-END -->/s';
+        if (!preg_match($pattern, $old)) {
+            log_msg('WARNING: TOPICS markers not found in ' . basename($file));
+            continue;
+        }
+        $block = "<!-- TOPICS-START -->\n" . $line . '                <!-- TOPICS-END -->';
+        $new   = preg_replace_callback($pattern, fn() => $block, $old);
+        if ($new !== $old) {
+            file_put_contents($file, $new);
+            $written++;
+        }
+    }
+    log_msg("WROTE Topics lines ($written of $count Interviews changed)");
 }
 
 function bake_homepage(string $site_dir, array $interviews, int $latest = 6): void {
@@ -620,6 +762,10 @@ bake_interviews_index($site_dir, $entries);
 
 log_msg('RUN  bake-homepage');
 bake_homepage($site_dir, $entries['interviews']);
+
+log_msg('RUN  bake-topics');
+bake_topics_page($site_dir, $entries);
+bake_interview_topics($site_dir, $entries['interviews']);
 
 log_msg('RUN  bake-sitemap');
 bake_sitemap($site_dir, $entries);
