@@ -54,6 +54,7 @@ declare(strict_types=1);
 require __DIR__ . '/release-lib.php';
 require __DIR__ . '/smartquotes.php';
 require __DIR__ . '/toc.php';
+require __DIR__ . '/jsonld.php';
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -632,6 +633,7 @@ $interviewHtml = strtr(file_get_contents(__DIR__ . '/templates/interview.html'),
     '{{AUTHOR_URL}}' => $authorUrl,
     '{{INTRO}}' => INTRO_START . ' ' . $introHtml,
     '{{CONTENT}}' => $bodyHtml,
+    '{{JSONLD}}' => jsonld_interview(smart_quotes($title), $description, $interviewUrl, $published, $updated, $author, $authorUrl, $site),
 ]);
 
 $entry = sitemap_entry($title, $interviewUrl, $published, $updated, $blurb, $site, $author);

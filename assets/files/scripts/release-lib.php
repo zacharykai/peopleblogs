@@ -135,6 +135,8 @@ function restamp(string $entry, string $html, string $old, string $today): array
          '<time class="dt-published" datetime="' . $today . '">' . $humanNew . '</time>',
          '<time class="dt-updated" datetime="' . $today . '">' . $humanNew . '</time>'],
         $html);
+    $html = preg_replace('/("datePublished": ")' . $old . '"/', '${1}' . $today . '"', $html);
+    $html = preg_replace('/("dateModified": ")' . $old . '"/', '${1}' . $today . '"', $html);
     return [$entry, $html];
 }
 
