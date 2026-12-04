@@ -10,6 +10,8 @@
  *   - index.html              the latest Interviews, between markers
  *   - sitemap.html            every page and Interview
  *   - assets/rss.xml          the latest 25 Interviews, full text
+ *   - assets/atom.xml         the same Interviews, as Atom
+ *   - assets/feed.json        the same Interviews, as JSON Feed 1.1
  *   - assets/blogroll.opml    every interviewee's blog, as an OPML outline
  *   - interviews/<slug>.html  the Previous and Next links of every Interview, between markers
  *
@@ -413,9 +415,35 @@ function interview_content(string $file, string $site_url): array {
     return [$description, trim($html)];
 }
 
-function bake_feed(string $site_dir, string $site_url, array $interviews, int $latest = 25): void {
-    $interviews = array_slice($interviews, 0, $latest);
+/** The latest Interviews with their full text, shared by every feed format. */
+function feed_items(string $site_dir, string $site_url, array $interviews, int $latest = 25): array {
+    $items = [];
+    foreach (array_slice($interviews, 0, $latest) as $i) {
+        $file = $site_dir . ltrim($i['path'], '/') . '.html';
+        if (!file_exists($file)) {
+            log_msg('WARNING: no page for ' . $i['path']);
+            continue;
+        }
+        [$description, $content] = interview_content($file, $site_url);
+        if ($content === '') {
+            // The feeds are always full text, never a summary alone.
+            log_msg('ERROR: no e-content in ' . $i['path'] . ', feed not written');
+            exit(1);
+        }
+        $items[] = [
+            'title'       => $i['title'],
+            'url'         => rtrim($site_url, '/') . $i['path'],
+            'description' => $description,
+            'content'     => $content,
+            'author'      => $i['author'],
+            'published'   => $i['published'],
+            'updated'     => $i['updated'],
+        ];
+    }
+    return $items;
+}
 
+function bake_feed(string $site_dir, string $site_url, array $items): void {
     $dom = new DOMDocument('1.0', 'UTF-8');
 
     $rss = $dom->createElement('rss');
@@ -435,7 +463,7 @@ function bake_feed(string $site_dir, string $site_url, array $interviews, int $l
     $channel->appendChild($dom->createElement('webMaster', 'hello@peopleandblogs.com (Zachary Kai)'));
     // The newest Interview's date, not the build time, so a rebuild with no
     // new content leaves the feed unchanged.
-    $channel->appendChild($dom->createElement('lastBuildDate', date(DATE_RSS, strtotime(newest_date($interviews)))));
+    $channel->appendChild($dom->createElement('lastBuildDate', date(DATE_RSS, strtotime(feed_newest($items)))));
 
     $atom = $dom->createElement('atom:link');
     $atom->setAttribute('href', $site_url . 'assets/rss.xml');
@@ -443,34 +471,21 @@ function bake_feed(string $site_dir, string $site_url, array $interviews, int $l
     $atom->setAttribute('type', 'application/rss+xml');
     $channel->appendChild($atom);
 
-    foreach ($interviews as $i) {
-        $file = $site_dir . ltrim($i['path'], '/') . '.html';
-        if (!file_exists($file)) {
-            log_msg('WARNING: no page for ' . $i['path']);
-            continue;
-        }
-        [$description, $content] = interview_content($file, $site_url);
-        if ($content === '') {
-            // The feed is always full text, never a summary alone.
-            log_msg('ERROR: no e-content in ' . $i['path'] . ', feed not written');
-            exit(1);
-        }
-        $url = rtrim($site_url, '/') . $i['path'];
-
+    foreach ($items as $i) {
         $item = $dom->createElement('item');
         $channel->appendChild($item);
 
         $title = $dom->createElement('title');
         $title->appendChild($dom->createTextNode($i['title']));
         $item->appendChild($title);
-        $item->appendChild($dom->createElement('link', $url));
+        $item->appendChild($dom->createElement('link', $i['url']));
 
         $desc = $dom->createElement('description');
-        $desc->appendChild($dom->createTextNode($description));
+        $desc->appendChild($dom->createTextNode($i['description']));
         $item->appendChild($desc);
 
         $encoded = $dom->createElement('content:encoded');
-        $encoded->appendChild($dom->createCDATASection($content));
+        $encoded->appendChild($dom->createCDATASection($i['content']));
         $item->appendChild($encoded);
 
         $creator = $dom->createElement('author');
@@ -479,14 +494,96 @@ function bake_feed(string $site_dir, string $site_url, array $interviews, int $l
 
         $item->appendChild($dom->createElement('pubDate', date(DATE_RSS, strtotime($i['published']))));
 
-        $guid = $dom->createElement('guid', $url);
+        $guid = $dom->createElement('guid', $i['url']);
         $guid->setAttribute('isPermaLink', 'true');
         $item->appendChild($guid);
     }
 
     $dom->formatOutput = true;
     file_put_contents($site_dir . 'assets/rss.xml', $dom->saveXML());
-    log_msg('WROTE assets/rss.xml (latest ' . count($interviews) . ' Interviews)');
+    log_msg('WROTE assets/rss.xml (latest ' . count($items) . ' Interviews)');
+}
+
+/** The newest date among the items, published or updated. */
+function feed_newest(array $items): string {
+    $dates = array_merge(array_column($items, 'published'), array_column($items, 'updated'));
+    return $dates ? max($dates) : ($GLOBALS['build_now'] ?? date('Y-m-d'));
+}
+
+function bake_atom(string $site_dir, string $site_url, array $items): void {
+    $ns  = 'http://www.w3.org/2005/Atom';
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $add = function (DOMElement $parent, string $name, ?string $text = null, array $attrs = []) use ($dom, $ns): DOMElement {
+        $el = $dom->createElementNS($ns, $name);
+        if ($text !== null) {
+            $el->appendChild($dom->createTextNode($text));
+        }
+        foreach ($attrs as $key => $value) {
+            $el->setAttribute($key, $value);
+        }
+        $parent->appendChild($el);
+        return $el;
+    };
+
+    $feed = $dom->createElementNS($ns, 'feed');
+    $feed->setAttribute('xml:lang', 'en-US');
+    $dom->appendChild($feed);
+
+    $add($feed, 'title', 'People And Blogs');
+    $add($feed, 'subtitle', 'A weekly series where interesting people talk about themselves and their blogs.');
+    $add($feed, 'link', null, ['rel' => 'self', 'type' => 'application/atom+xml', 'href' => $site_url . 'assets/atom.xml']);
+    $add($feed, 'link', null, ['rel' => 'alternate', 'type' => 'text/html', 'href' => $site_url]);
+    $add($feed, 'id', $site_url);
+    // The newest Interview's date, so a rebuild with no new content leaves the feed unchanged.
+    $add($feed, 'updated', date(DATE_ATOM, strtotime(feed_newest($items))));
+    $author = $add($feed, 'author');
+    $add($author, 'name', 'Zachary Kai');
+    $add($author, 'email', 'hello@peopleandblogs.com');
+
+    foreach ($items as $i) {
+        $entry = $add($feed, 'entry');
+        $add($entry, 'title', $i['title']);
+        $add($entry, 'link', null, ['rel' => 'alternate', 'type' => 'text/html', 'href' => $i['url']]);
+        $add($entry, 'id', $i['url']);
+        $add($entry, 'published', date(DATE_ATOM, strtotime($i['published'])));
+        $add($entry, 'updated', date(DATE_ATOM, strtotime($i['updated'])));
+        $by = $add($entry, 'author');
+        $add($by, 'name', $i['author']);
+        $add($entry, 'summary', $i['description']);
+        $add($entry, 'content', $i['content'], ['type' => 'html']);
+    }
+
+    $dom->formatOutput = true;
+    file_put_contents($site_dir . 'assets/atom.xml', $dom->saveXML());
+    log_msg('WROTE assets/atom.xml (latest ' . count($items) . ' Interviews)');
+}
+
+function bake_jsonfeed(string $site_dir, string $site_url, array $items): void {
+    $feed = [
+        'version'       => 'https://jsonfeed.org/version/1.1',
+        'title'         => 'People And Blogs',
+        'home_page_url' => $site_url,
+        'feed_url'      => $site_url . 'assets/feed.json',
+        'description'   => 'A weekly series where interesting people talk about themselves and their blogs.',
+        'language'      => 'en-US',
+        'authors'       => [['name' => 'Zachary Kai']],
+        'items'         => [],
+    ];
+    foreach ($items as $i) {
+        $feed['items'][] = [
+            'id'             => $i['url'],
+            'url'            => $i['url'],
+            'title'          => $i['title'],
+            'summary'        => $i['description'],
+            'content_html'   => $i['content'],
+            'date_published' => date(DATE_ATOM, strtotime($i['published'])),
+            'date_modified'  => date(DATE_ATOM, strtotime($i['updated'])),
+            'authors'        => [['name' => $i['author']]],
+        ];
+    }
+    file_put_contents($site_dir . 'assets/feed.json',
+        json_encode($feed, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n");
+    log_msg('WROTE assets/feed.json (latest ' . count($items) . ' Interviews)');
 }
 
 // Run
@@ -533,8 +630,11 @@ bake_pagers($site_dir, $entries['interviews']);
 log_msg('RUN  bake-blogroll');
 bake_blogroll($site_dir, $entries['interviews']);
 
-log_msg('RUN  bake-feed');
-bake_feed($site_dir, $site_url, $entries['interviews']);
+log_msg('RUN  bake-feeds');
+$feed_items = feed_items($site_dir, $site_url, $entries['interviews']);
+bake_feed($site_dir, $site_url, $feed_items);
+bake_atom($site_dir, $site_url, $feed_items);
+bake_jsonfeed($site_dir, $site_url, $feed_items);
 
 log_msg('sitebuild done');
 exit(0);
