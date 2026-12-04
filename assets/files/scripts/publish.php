@@ -76,7 +76,7 @@ const AUTHORS = [
     'Zachary Kai' => 'https://zacharykai.net/',
 ];
 const INTRO_START = '<a href="/about">People And Blogs</a> is a series founded by '
-    . '<a href="https://manuelmoreale.com/" rel="noopener">Manuel Moreale</a>, run by '
+    . '<a href="https://manuelmoreale.com/" rel="noopener">Manuel Moreale</a> and now run by '
     . '<a href="https://zacharykai.net/" rel="noopener">Zachary Kai</a>, featuring the people behind '
     . 'personal blogs and the stories of their corners of the web.';
 
