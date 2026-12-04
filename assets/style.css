@@ -406,3 +406,85 @@ li::marker {
         transition: none;
     }
 }
+
+/* ---- Print ---- */
+
+@media print {
+    /* Black on white, with no screens, bands or shadows. The variables cover the dark scheme too, so a dark-mode browser still prints dark ink on paper. */
+    :root {
+        --body-bg: #fff;
+        --text: #000;
+        --muted: #333;
+        --accent: #000;
+        --orange: #000;
+        --orange-band: #000;
+        --band-bg: #fff;
+        --band-text: #000;
+        --card-bg: #fff;
+        --card-border: #000;
+        --rule: #999;
+    }
+
+    body {
+        background: none;
+        font-size: 12pt;
+        line-height: 1.5;
+        min-height: 0;
+    }
+
+    .site-header {
+        background: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 0 0 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .site-title {
+        font-size: 1.6rem;
+    }
+
+    /* Nothing to click on paper. */
+    .skip-link,
+    .site-header nav,
+    .site-footer p:not(:first-child),
+    .toc,
+    .pager {
+        display: none;
+    }
+
+    .intro,
+    .toc,
+    .fold,
+    .card,
+    .interview-img img {
+        box-shadow: none;
+    }
+
+    /* Show where external links go; a link to this site needs no address. */
+    .e-content a[href^="http"]:not([href*="peopleandblogs.com"])::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+    }
+
+    /* Keep a heading with the paragraph under it. */
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    blockquote,
+    pre,
+    .interview-img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    p {
+        orphans: 3;
+        widows: 3;
+    }
+}
