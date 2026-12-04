@@ -111,6 +111,15 @@
         <pb:content>how to get in touch.</pb:content>
     </url>
 
+    <url>
+        <!-- Colophon -->
+        <pb:title>Colophon</pb:title>
+        <loc>https://peopleandblogs.com/colophon</loc>
+        <pb:published>2026-12-05</pb:published>
+        <lastmod>2026-12-05</lastmod>
+        <pb:content>how the site is made.</pb:content>
+    </url>
+
     <!-- INTERVIEWS -->
 
     <url>
